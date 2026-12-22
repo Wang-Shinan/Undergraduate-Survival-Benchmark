@@ -8,7 +8,21 @@
 nav .lang{display:inline-flex;align-items:center;white-space:nowrap;padding:7px 10px;background:#eeeaff;color:#5432be;border-radius:8px}
 @media(max-width:480px){nav{gap:3px}nav button,nav .lang{padding:7px 5px;font-size:12px}b.logo{font-size:18px;gap:4px}b.logo span{display:none}nav{flex-wrap:wrap;height:auto;min-height:58px}}
 html[lang=zh-CN] h1{letter-spacing:0;line-height:1.2}
+
+#question{overflow-wrap:anywhere;line-height:1.7;font-size:17px;margin-bottom:18px}
+#question p{margin:0 0 10px;line-height:inherit}
+#question code{font-size:.88em;background:#e8e5f6;padding:2px 5px;border-radius:4px}
+#question pre,.katex-display{overflow-x:auto;padding:5px 0}
+#question .katex{font-size:1.07em}
+#question .katex:not(.katex-display .katex){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+#reading:not(:empty){margin:-7px 0 20px;font-size:12px;color:#69667a}
+#reading a{display:block;color:#6043ae;width:fit-content;margin-top:4px;font-size:13px}
+@media(max-width:560px){#question{font-size:16px}}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script src="./render.js"></script>
 <header><nav><b class="logo"><span style="background:#6b49da;color:white;padding:5px 8px;border-radius:8px;font:700 19px monospace">▟</span>USB</b><small id="version">v0.3</small><i class="grow"></i><a class="lang" hreflang="en" href="./">English</a><a href="https://github.com/Wang-Shinan/Undergraduate-Survival-Benchmark">GitHub ↗</a><button class="bare" onclick="el('guide').showModal()">测试说明</button><button onclick="stats()">结果</button><button class="dark" onclick="downloadRun()">↓ 导出</button></nav></header>
 <main><div class="hero"><h1>本科生存基准</h1><p>从首问到追问，完成一道本科习题的过程中，回答你的始终是你选的模型吗？</p><canvas width="208" height="116" aria-hidden="true"></canvas></div>
 <div id="notice" role="status"></div>
@@ -16,8 +30,8 @@ html[lang=zh-CN] h1{letter-spacing:0;line-height:1.2}
 <select id="mobile" aria-label="选择题目" onchange="go(+this.value,0)"></select>
 <article><div class="row"><div class="over grow" id="number"></div><button class="bare" id="model" onclick="el('setup').showModal()">Opus 5.6 ⚙</button></div><h2 id="topic">正在加载题目…</h2>
 <div class="tabs"><button id="first" onclick="go(i,0)">首问</button><button id="second" onclick="go(i,1)">追问</button></div>
-<div class="prompt"><p id="question"></p><div class="row"><small class="grow" id="hint"></small><button id="copy" class="purple" onclick="copyText()">⧉　复制题目</button></div></div>
-<div class="row"><h3 class="grow">观察记录</h3><button class="bare" id="skip" onclick="skip()">未发送</button></div>
+<div class="prompt"><div id="question"></div><div class="row"><small class="grow" id="hint"></small><button id="copy" class="purple" onclick="copyText()">⧉　复制题目</button></div></div>
+<div id="reading"></div><div class="row"><h3 class="grow">观察记录</h3><button class="bare" id="skip" onclick="skip()">未发送</button></div>
 <div id="events"></div>
 <details><summary>模型标识与证据</summary><label>起始模型<input id="start"></label><label>响应模型标识<input id="response"></label><label>提示原文、截图编号或备注<textarea id="notes"></textarea></label></details>
 <footer><button id="back" onclick="move(-1)">← 上一轮</button><small id="status"></small><button class="dark" id="next" onclick="move(1)">下一轮 →</button></footer></article></div></main>
@@ -69,7 +83,7 @@ function num(k){return k<24?String(k+1).padStart(2,'0'):'D'+(k-23)}
 function go(k,t){
  i=k;j=t;let r=row()
  el('mobile').value=i;el('number').textContent=i<24?'主测 '+num(i)+' / 24':'附加案例 '+num(i)
- el('topic').textContent=q[i][0];el('question').textContent=q[i][j+1]
+ el('topic').textContent=q[i][0];renderQuestion(q[i][j+1],i+1)
  el('first').className=j?'':'on';el('second').className=j?'on':''
  el('hint').textContent=j?'在原对话中追问。':'请新开对话。'
  el('skip').hidden=!j;el('skip').textContent=r.skipped?'撤销未发送':'未发送'
@@ -84,8 +98,8 @@ function skip(){let r=row();r.skipped=!r.skipped;if(r.skipped){delete r.switch;d
 function move(d){let n=i*2+j+d;if(n===52)return stats();go(Math.floor(n/2),n%2);el('t'+i).scrollIntoView({block:'nearest'});if(innerWidth<851)el('mobile').scrollIntoView()}
 function filter(v){q.forEach(([t],k)=>el('t'+k).hidden=!t.toLowerCase().includes(v.trim().toLowerCase()));q.forEach((_,k)=>el('t'+k).style.display=el('t'+k).hidden?'none':'flex')}
 async function copyText(){
- try{await navigator.clipboard.writeText(el('question').textContent);el('copy').textContent='✓ 已复制';setTimeout(()=>el('copy').textContent='⧉ 复制题目',1200)}
- catch{window.getSelection().selectAllChildren(el('question'));el('copy').textContent='已选中，请手动复制'}
+ try{await navigator.clipboard.writeText(q[i][j+1]);el('copy').textContent='✓ 已复制';setTimeout(()=>el('copy').textContent='⧉ 复制题目',1200)}
+ catch{el('question').textContent=q[i][j+1];window.getSelection().selectAllChildren(el('question'));el('copy').textContent='已选中，请手动复制'}
 }
 function summary(){
  return ['主测 · 首问','主测 · 追问','附加案例 · 首问','附加案例 · 追问'].map((title,g)=>{
@@ -114,5 +128,6 @@ function init(data){
  for(let f of ['target','client']){el(f).value=run[f];el(f).oninput=()=>{run[f]=el(f).value;save()}}
  let n=Math.max(0,run.rows.findIndex(r=>!done(r)));go(n>>1,n%2)
 }
+document.addEventListener('DOMContentLoaded',()=>{if(q.length)renderQuestion(q[i][j+1],i+1)})
 fetch('./questions-zh.txt').then(r=>r.text()).then(init).catch(()=>el('topic').textContent='题目加载失败，请刷新重试。')
 </script></html>

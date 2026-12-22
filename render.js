@@ -26,8 +26,8 @@ function legacy(s){
  return s
 }
 let parser
-function renderQuestion(raw,id){
- const node=document.getElementById('question'),refs=document.getElementById('reading')
+function renderQuestion(raw,id,target="question"){
+ const node=document.getElementById(target),refs=document.getElementById('reading')
  refs.replaceChildren()
  for(const [ids,title,url] of reading)if(ids.includes(id)){
   if(!refs.childNodes.length)refs.append(document.documentElement.lang==='en'?'Related coursework · USB original prompt':'相关课程资料 · 本题由 USB 自编')

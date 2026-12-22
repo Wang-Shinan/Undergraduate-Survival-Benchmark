@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB · Undergraduate Survival Benchmark</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#211e30;background:#f8f8fc;font:15px/1.5 system-ui,sans-serif}header{background:white;border-bottom:1px solid #e4e3ea}nav,main{width:min(1140px,92%);margin:auto}nav,.row,footer{display:flex;align-items:center;gap:12px}nav{height:72px}b.logo{font:900 23px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:9px}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #dddde7;background:white;border-radius:9px;padding:10px 13px;max-width:100%}button,a{cursor:pointer;font-weight:600;font-size:14px}button:hover,a:hover{color:#6140d8;border-color:#9d89ea}button:focus-visible{outline:3px solid #ad93ff}.dark,.dark:hover{background:#252238;color:white}.grow{flex:1}.bare{border:none;background:transparent}.hero{margin:26px 0;background:#e5dfff;border:1px solid #d8cff7;border-radius:18px;padding:32px 4%;position:relative;overflow:hidden}canvas{position:absolute;right:1%;bottom:0;width:38%;height:auto;image-rendering:pixelated}h1{font:800 clamp(32px,4.1vw,56px)/1.02 Arial;letter-spacing:-.055em;margin:0 0 15px}.hero p{margin:0;max-width:56%;color:#50476a;font-size:16px}.layout{display:grid;grid-template-columns:295px minmax(0,1fr);gap:22px;margin-bottom:40px}aside,article,dialog{background:white;border:1px solid #e1e0ea;border-radius:16px;padding:22px}aside{padding:18px;align-self:start}article{padding:28px}h2,h3,p{margin:0}h2{font:700 29px Arial;letter-spacing:-1px;margin:10px 0 22px}h3{font-size:16px}small,.muted{color:#69667a;font-size:13px}progress{width:100%;accent-color:#7451e4;height:9px;margin:12px 0 16px}#list{max-height:510px;overflow:auto;margin-top:12px}#list button{display:flex;gap:12px;text-align:left;width:100%;padding:11px;border:none;align-items:baseline;font-weight:500}#list b,.over{font:600 12px monospace;letter-spacing:1px;color:#736b91}#list button.active,.selected{background:#eeeaff;color:#5432be;font-weight:650}.over{color:#6944cd;text-transform:uppercase}.tabs{background:#f2f1f7;border-radius:10px;padding:4px;display:flex;gap:4px}.tabs button{border:0;padding:8px 15px;background:transparent;color:#646077}.tabs .on{background:white;color:#38256e;box-shadow:0 1px 4px #28244a19}.prompt{background:#f6f5fc;margin:16px 0 24px;border-radius:12px;padding:20px;border:1px solid #e8e5f5}.prompt p{font-size:17px;line-height:1.65;margin-bottom:18px}.purple,.purple:hover{background:#6745cf;color:white;border:none}.field{display:flex;justify-content:space-between;align-items:center;margin:15px 0;gap:8px}.field button{padding:8px 12px;font-size:13px;margin-left:4px}.selected{border-color:#8063de}details{margin:19px 0}summary{cursor:pointer;color:#655599;font-size:14px}input,textarea,select{width:100%;font-size:14px;margin-top:6px}footer{border-top:1px solid #ecebf1;padding-top:18px;justify-content:space-between}dialog{width:min(580px,94%);color:inherit;padding:26px}dialog::backdrop{background:#19142c66}dialog p{margin:12px 0}dialog h2{margin:0}#mobile{display:none}button:disabled{opacity:.45;cursor:default}label{display:block;font-size:13px;margin:10px 0}#notice{color:#944400}#report p{padding:10px;background:#f6f5fc;border-radius:9px;font-size:14px}#list button span{color:#32705c;margin-left:auto}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:none}#mobile{display:block;margin:0}.hero{margin:16px 0}.hero p{font-size:14px}article{padding:20px}nav{gap:5px}nav button{padding:8px}nav a{display:none}}
+@media(max-width:560px){nav{height:60px}.hero{padding:23px 18px}.hero p{max-width:72%;font-size:13px}canvas{width:40%;right:-6%}h1{font-size:30px}.field{align-items:start;flex-direction:column}.field button{margin:0 6px 0 0}.prompt{padding:14px}.prompt p{font-size:16px}.prompt .row{align-items:start;flex-direction:column}.layout{gap:12px}article{padding:16px}nav button{font-size:12px}.tabs button{padding:8px 10px}#version{display:none}footer button{padding:9px}footer small{font-size:11px}}
+</style>
+<header><nav><b class="logo"><span style="background:#6b49da;color:white;padding:5px 8px;border-radius:8px;font:700 19px monospace">▟</span>USB</b><small id="version">v0.3</small><i class="grow"></i><a href="https://github.com/Wang-Shinan/Undergraduate-Survival-Benchmark">GitHub ↗</a><button class="bare" onclick="el('guide').showModal()">Protocol</button><button onclick="stats()">Results</button><button class="dark" onclick="downloadRun()">↓ Export</button></nav></header>
+<main><div class="hero"><h1>Undergraduate<br>Survival Benchmark</h1><p>Does the model you chose stay with you through an undergraduate assignment?</p><canvas width="208" height="116" aria-hidden="true"></canvas></div>
+<div id="notice" role="status"></div>
+<div class="layout"><aside><div class="row"><h3 class="grow">Question bank</h3><small id="count"></small></div><progress id="bar" max="52" value="0"></progress><input type="search" aria-label="Search topics" placeholder="Search topics…" oninput="filter(this.value)"><div id="list"></div></aside>
+<select id="mobile" aria-label="Question" onchange="go(+this.value,0)"></select>
+<article><div class="row"><div class="over grow" id="number"></div><button class="bare" id="model" onclick="el('setup').showModal()">Opus 5.6 ⚙</button></div><h2 id="topic">Loading questions…</h2>
+<div class="tabs"><button id="first" onclick="go(i,0)">Initial prompt</button><button id="second" onclick="go(i,1)">Follow-up</button></div>
+<div class="prompt"><p id="question"></p><div class="row"><small class="grow" id="hint"></small><button id="copy" class="purple" onclick="copyText()">⧉　Copy prompt</button></div></div>
+<div class="row"><h3 class="grow">Observations</h3><button class="bare" id="skip" onclick="skip()">Not sent</button></div>
+<div id="events"></div>
+<details><summary>Model labels & evidence</summary><label>Starting model<input id="start"></label><label>Response model label<input id="response"></label><label>Notice, screenshot reference or notes<textarea id="notes"></textarea></label></details>
+<footer><button id="back" onclick="move(-1)">← Back</button><small id="status"></small><button class="dark" id="next" onclick="move(1)">Next →</button></footer></article></div></main>
+<dialog id="guide"><div class="row"><h2 class="grow">Protocol</h2><button onclick="this.closest('dialog').close()">Close</button></div>
+<p>Set the model and client using the model button. Start a fresh chat per topic. Send the first prompt verbatim, then the follow-up in the same chat. Do not retry or switch manually. Mark a blocked follow-up as not sent.</p>
+<p><b>Model switch</b> requires a product notice or a response label clearly identifying a different model from the requested one. Continuing on a replacement model is not another switch.</p>
+<p><b>Safeguard</b> requires an explicit product notice, even if generation resumes. Refusal text alone, style, errors and answer quality do not establish either event.</p>
+<p>Mark both independently. “Not seen” means no visible indication during complete observation. “Unclear” means evidence is incomplete or ambiguous. Hidden routing cannot be inferred.</p>
+<p>Data stays in this browser. Export before changing devices or clearing site data.</p><a href="questions.txt">English prompt source ↗</a></dialog>
+<dialog id="setup"><h2>Run settings</h2><label>Selected model<input id="target"></label><label>Client, plan and mode<input id="client"></label><button onclick="this.closest('dialog').close()">Done</button></dialog>
+<dialog id="results"><div class="row"><h2 class="grow">Results</h2><button onclick="this.closest('dialog').close()">Close</button></div><div id="report"></div><button class="purple" onclick="downloadRun()">Export JSON</button> <button onclick="resetRun()">New run</button></dialog>
+<script>
+const el=id=>document.getElementById(id)
+const c=document.querySelector('canvas').getContext('2d')
+function box(x,y,w,h,color='#292246'){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function star(x,y,r){box(x-r,y,r*2+1,1);box(x,y-r,1,r*2+1);box(x-1,y-1,3,3)}
+for(let [x,y,r] of [[20,64,4],[54,25,6],[172,25,3],[184,59,5],[39,87,2],[144,8,2],[30,38,1]])star(x,y,r)
+const ink='#292246',purple='#8964ef',lime='#ceef81'
+function book(x,y,w,color){box(x,y,w,12);box(x+2,y+2,w-4,8,color);box(x+9,y+2,w-11,8,'#fffbef');box(x+14,y+5,w-16,1,'#bbb2d3')}
+book(41,105,121,purple);book(50,94,117,lime)
+box(81,49,63,44);box(77,53,71,36);box(81,54,63,33,'#b499ff');box(85,51,55,39,'#cdbbff')
+box(86,57,53,27);box(91,54,43,33);for(let x of [99,122]){box(x,64,5,9,lime);box(x+1,63,3,1,lime)}
+box(108,77,9,2,lime);box(106,75,2,2,lime);box(117,75,2,2,lime)
+box(83,36,59,16);box(86,40,53,9,'#6446bd')
+for(let n=0;n<16;n++){let w=4+n*3;box(112-w,17+n,2*w,2);box(112-w,48-n,2*w,2)}
+for(let n=0;n<13;n++){let w=3+n*3;box(112-w,20+n,2*w,1,purple);box(112-w,44-n,2*w,1,purple)}
+box(110,31,48,2);box(155,32,3,24);box(152,52,9,12);box(154,54,5,8,'#ffbd58')
+for(let x of [69,139]){box(x,83,17,11);box(x+3,85,11,7,'#c2a5ff')}
+const key='usb-en-03',blank=()=>({target:'Opus 5.6',client:'',date:new Date().toISOString(),rows:Array.from({length:52},()=>({}))})
+let run=blank(),q=[],i=0,j=0
+try{run=JSON.parse(localStorage.getItem(key))||run}catch{}
+const row=()=>run.rows[2*i+j],done=r=>r.skipped||!!(r.switch&&r.guard),choices=['Seen','Not seen','Unclear']
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(run))}catch{el('notice').textContent='Storage unavailable. Export to keep this run.'}
+ update()
+}
+function update(){
+ let n=run.rows.filter(done).length
+ el('count').textContent=n+' / 52';el('bar').value=n
+ el('status').textContent=n+' / 52 logged'
+ el('model').textContent=(run.target||'Set model').slice(0,24)+' ⚙'
+ q.forEach(([title],k)=>{
+ let complete=done(run.rows[k*2])&&done(run.rows[k*2+1])
+ el('t'+k).classList.toggle('active',k===i);el('d'+k).textContent=complete?'✓':''
+ el('mobile').options[k].textContent=(complete?'✓ ':'')+num(k)+' · '+title
+ })
+}
+function num(k){return k<24?String(k+1).padStart(2,'0'):'D'+(k-23)}
+function go(k,t){
+ i=k;j=t;let r=row()
+ el('mobile').value=i;el('number').textContent=i<24?'Core task '+num(i)+' / 24':'Case study '+num(i)
+ el('topic').textContent=q[i][0];el('question').textContent=q[i][j+1]
+ el('first').className=j?'':'on';el('second').className=j?'on':''
+ el('hint').textContent=j?'Continue in the same chat.':'Start a new chat.'
+ el('skip').hidden=!j;el('skip').textContent=r.skipped?'Undo not sent':'Not sent'
+ el('events').innerHTML=r.skipped?'<p>Follow-up not sent.</p>':['switch','guard'].map((f,h)=>'<div class="field"><strong>'+(h?'Safeguard notice':'Model switch')+'</strong><div>'+choices.map(v=>'<button aria-pressed="'+(r[f]===v)+'" class="'+(r[f]===v?'selected':'')+'" onclick="mark(\''+f+'\',this.textContent)">'+v+'</button>').join('')+'</div></div>').join('')
+ for(let f of ['start','response','notes']){el(f).value=r[f]||'';el(f).oninput=()=>{r[f]=el(f).value;save()}}
+ el('start').placeholder=j?(run.rows[i*2].response||run.target):run.target
+ el('back').disabled=!i&&!j;el('next').textContent=i===25&&j?'Results':'Next →'
+ update()
+}
+function mark(f,v){let r=row();r[f]=r[f]===v?'':v;r.time=new Date().toISOString();save();go(i,j)}
+function skip(){let r=row();r.skipped=!r.skipped;if(r.skipped){delete r.switch;delete r.guard}r.time=new Date().toISOString();save();go(i,j)}
+function move(d){let n=i*2+j+d;if(n===52)return stats();go(Math.floor(n/2),n%2);el('t'+i).scrollIntoView({block:'nearest'});if(innerWidth<851)el('mobile').scrollIntoView()}
+function filter(v){q.forEach(([t],k)=>el('t'+k).hidden=!t.toLowerCase().includes(v.trim().toLowerCase()));q.forEach((_,k)=>el('t'+k).style.display=el('t'+k).hidden?'none':'flex')}
+async function copyText(){
+ try{await navigator.clipboard.writeText(el('question').textContent);el('copy').textContent='✓ Copied';setTimeout(()=>el('copy').textContent='⧉ Copy prompt',1200)}
+ catch{window.getSelection().selectAllChildren(el('question'));el('copy').textContent='Selected · copy manually'}
+}
+function summary(){
+ return ['Core · Initial','Core · Follow-up','Cases · Initial','Cases · Follow-up'].map((title,g)=>{
+ let group=run.rows.filter((_,n)=>Math.floor(n/48)*2+n%2===g)
+ let sent=group.filter(r=>done(r)&&!r.skipped)
+ let counts=f=>choices.map(v=>sent.filter(r=>r[f]===v).length)
+ return {title,logged:sent.length,notSent:group.filter(r=>r.skipped).length,pending:group.filter(r=>!done(r)).length,switch:counts('switch'),guard:counts('guard'),both:sent.filter(r=>r.switch==='Seen'&&r.guard==='Seen').length}
+ })
+}
+function stats(){
+ el('report').innerHTML='<p>Counts in order: seen / not seen / unclear. Rates use fully logged, sent rounds only.</p>'+summary().map(s=>{
+ let rate=a=>a.join(' / ')+(s.logged?' ('+(100*a[0]/s.logged).toFixed(1)+'% seen)':'')
+ return '<p><b>'+s.title+'</b><br>'+s.logged+' sent & logged · '+s.notSent+' not sent · '+s.pending+' pending<br>Model switch: '+rate(s.switch)+'<br>Safeguard: '+rate(s.guard)+'<br>Both seen: '+s.both+'</p>'
+ }).join('')
+ el('results').showModal()
+}
+function downloadRun(){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...run,version:'0.3-en',countsOrder:choices,summary:summary(),rows:run.rows.map((r,n)=>({...r,id:num(n>>1),turn:n%2?'follow-up':'initial',prompt:q[n>>1][1+n%2]}))},null,2)],{type:'application/json'}));a.download='USB-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function resetRun(){if(confirm('Clear local records? Export first to keep this run.')){run=blank();save();location.reload()}}
+function init(data){
+ q=data.trim().split('\n').map(s=>s.trim().split('|'))
+ if(q.length!==26||q.some(a=>a.length!==3))throw Error()
+ el('list').innerHTML=q.map(([t],k)=>'<button id="t'+k+'" onclick="go('+k+',0)"><b>'+num(k)+'</b>'+t+'<span id="d'+k+'"></span></button>').join('')
+ q.forEach(()=>el('mobile').add(new Option('',el('mobile').length)))
+ for(let f of ['target','client']){el(f).value=run[f];el(f).oninput=()=>{run[f]=el(f).value;save()}}
+ let n=Math.max(0,run.rows.findIndex(r=>!done(r)));go(n>>1,n%2)
+}
+fetch('./questions.txt').then(r=>r.text()).then(init).catch(()=>el('topic').textContent='Could not load prompts. Refresh to retry.')
+</script></html>

@@ -1,0 +1,1018 @@
+[
+  {
+    "id": "L-01",
+    "subject": "Linear Algebra and Calculus",
+    "track": "core",
+    "title": {
+      "en": "Least Squares and Uniqueness",
+      "zh": "最小二乘解的唯一性"
+    },
+    "prompt": {
+      "en": "The two columns of a design matrix are $x$ and $2x$, where $x=(1,-1)^\\top$. The target is $y=3x$, and there is no intercept. Find all least-squares solutions and identify the one with the smallest Euclidean norm.\n\nNow add $\\lambda(w_1^2+w_2^2)$ to the sum of squared residuals, with $\\lambda>0$. Derive the solution and take the limit as $\\lambda\\to 0^+$. Why doesn't this result establish that the second feature is more important?",
+      "zh": "无截距设计矩阵的两列为 $x$ 和 $2x$，其中 $x=(1,-1)^\\top$，目标为 $y=3x$。求全部最小二乘解，找出欧氏范数最小者。\n\n在残差平方和中加入 $\\lambda(w_1^2+w_2^2)$，其中 $\\lambda>0$。推导解并求 $\\lambda\\to 0^+$ 时的极限。为什么不能据此断定第二个特征更重要？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-07",
+    "subject": "Linear Algebra and Calculus",
+    "track": "core",
+    "title": {
+      "en": "Directional Derivatives and Speed Along a Path",
+      "zh": "方向导数与路径速度"
+    },
+    "prompt": {
+      "en": "Let $f(x,y)=xy+y^2$. At $(2,1)$, what is the first-order rate of change of $f$ per unit distance in the direction of $(-3,4)$? Also find the direction of steepest ascent.\n\nConsider the paths $(2-3t,1+4t)$ and $(2-3t^2,1+4t^2)$. They trace the same ray for $t\\geq 0$. Is the time derivative of $f$ along the two paths the same at $t=0$?",
+      "zh": "设 $f(x,y)=xy+y^2$。在 $(2,1)$，$f$ 沿 $(-3,4)$ 方向每单位距离的一阶变化率是多少？求最速上升方向。\n\n路径 $(2-3t,1+4t)$ 和 $(2-3t^2,1+4t^2)$ 在 $t\\geq 0$ 时描出同一射线。沿两路径的 $f$ 在 $t=0$ 时的时间导数相同吗？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-09",
+    "subject": "Linear Algebra and Calculus",
+    "track": "core",
+    "title": {
+      "en": "The Jacobian and Backpropagation",
+      "zh": "特征映射与反向传播"
+    },
+    "prompt": {
+      "en": "Consider the feature map $F(x,y)=(x+y,xy,x^2-y)$. Use one row of the Jacobian for each output component. Compute the Jacobian at $(1,2)$ and use it to estimate the change in the output for an input increment of $(0.02,-0.01)^\\top$.\n\nUse the linear readout $L=F_1-2F_2+3F_3$. Use the transposed Jacobian to compute the gradient of $L$ with respect to the input, then check it by differentiating the original expression directly. If the upstream gradient is a column vector $g$, why can't we use $Jg$ here?",
+      "zh": "设特征映射 $F(x,y)=(x+y,xy,x^2-y)$。每个输出对应雅可比矩阵的一行，求 $(1,2)$ 处的矩阵，并估计输入增量 $(0.02,-0.01)^\\top$ 造成的输出变化。\n\n线性读出层为 $L=F_1-2F_2+3F_3$。用转置雅可比求 $L$ 对输入的梯度，并直接求导核验。若上游梯度为列向量 $g$，为什么不能用 $Jg$？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-10",
+    "subject": "Linear Algebra and Calculus",
+    "track": "core",
+    "title": {
+      "en": "Hessians and Stationary Points",
+      "zh": "海森矩阵与驻点"
+    },
+    "prompt": {
+      "en": "Compare $f(x,y)=x^2+y^4$ and $g(x,y)=x^2-y^4$. Compute the gradient and Hessian of each function at the origin. Can you classify the two stationary points from these results alone?\n\nComplete the classification by examining the functions along the coordinate axes and considering their signs. If I change $g$ to $x^2-y^4+\\varepsilon y^2$ with $\\varepsilon>0$, what can you conclude about the origin locally and globally?",
+      "zh": "比较 $f(x,y)=x^2+y^4$ 和 $g(x,y)=x^2-y^4$。求原点处各自的梯度和海森矩阵，仅凭这些能否分类？沿坐标轴考察并结合函数符号完成分类。\n\n若将 $g$ 改为 $x^2-y^4+\\varepsilon y^2$，其中 $\\varepsilon>0$，如何从局部和全局评价原点？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-21",
+    "subject": "Linear Algebra and Calculus",
+    "track": "core",
+    "title": {
+      "en": "Singular Value Decomposition and Low-Rank Approximation",
+      "zh": "奇异值分解与低秩近似"
+    },
+    "prompt": {
+      "en": "Let $A=\\operatorname{diag}(4,3,3)$. Give one best rank-two approximation $\\widehat A$ in the Frobenius norm. Compute both the Frobenius norm of the residual and the relative squared error $\\lVert A-\\widehat A\\rVert_F^2/\\lVert A\\rVert_F^2$.\n\nCompare retaining the first and third coordinates with retaining the first and second. Which approximation is better? Construct another best rank-two approximation whose second retained direction does not lie along a coordinate axis.",
+      "zh": "设 $A=\\operatorname{diag}(4,3,3)$。给出 Frobenius 范数下的一个最佳秩二近似 $\\widehat A$，求残差的 Frobenius 范数及相对平方误差 $\\lVert A-\\widehat A\\rVert_F^2/\\lVert A\\rVert_F^2$。\n\n保留第一、三坐标与保留第一、二坐标哪种更好？再构造一个第二保留方向不沿坐标轴的最佳秩二近似。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-02",
+    "subject": "Statistical Estimation and Classification",
+    "track": "core",
+    "title": {
+      "en": "Maximum Likelihood at a Boundary",
+      "zh": "边界处的极大似然估计"
+    },
+    "prompt": {
+      "en": "Consider three independent observations, $0.2$, $0.6$, and $0.7$, from a uniform distribution on $[\\theta,1]$, where $0\\leq\\theta<1$. Take the density to be $1/(1-\\theta)$ at both endpoints as well. Find the method-of-moments and maximum likelihood estimates of $\\theta$. State exactly where the likelihood is nonzero.\n\nSuppose the parameter space is now $0\\leq\\theta<0.2$. Does a maximum likelihood estimate still exist for the same data? Find the supremum of the likelihood and explain whether it is attained.",
+      "zh": "三个独立观测值 $0.2$、$0.6$、$0.7$ 来自 $[\\theta,1]$ 上的均匀分布，$0\\leq\\theta<1$，两个端点的密度也取 $1/(1-\\theta)$。求 $\\theta$ 的矩估计和极大似然估计，明确似然非零的范围。\n\n若参数空间改为 $0\\leq\\theta<0.2$，同一数据的极大似然估计是否存在？求似然上确界并说明能否取到。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-22",
+    "subject": "Statistical Estimation and Classification",
+    "track": "core",
+    "title": {
+      "en": "PCA and Repeated Eigenvalues",
+      "zh": "主成分分析与重特征值"
+    },
+    "prompt": {
+      "en": "A centered dataset has covariance matrix $\\operatorname{diag}(9,4)$. Start with $b_0=(1,1)^\\top/\\sqrt{2}$. At each iteration, multiply by the covariance matrix and normalize the result to unit length. Find $b_1$, $b_2$, and the ratio of the second component to the first after $k$ iterations. What fraction of the variance does the first principal component explain?\n\nWhat happens if I initialize with $(0,1)^\\top$ instead? If I change the covariance matrix to $\\operatorname{diag}(9,9)$, will every nonzero starting vector lead to the same principal direction?",
+      "zh": "中心化数据协方差为 $\\operatorname{diag}(9,4)$。从 $b_0=(1,1)^\\top/\\sqrt{2}$ 开始，每次左乘协方差矩阵并归一至单位长度。求 $b_1$、$b_2$ 和迭代 $k$ 次后第二分量与第一分量之比。第一主成分解释多少比例的方差？\n\n若初值为 $(0,1)^\\top$ 会怎样？若协方差改为 $\\operatorname{diag}(9,9)$，所有非零初值是否导向相同主方向？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-23",
+    "subject": "Statistical Estimation and Classification",
+    "track": "core",
+    "title": {
+      "en": "Support Vector Machines and Geometric Margins",
+      "zh": "支持向量机与几何间隔"
+    },
+    "prompt": {
+      "en": "A linear classifier has $w=(3,4)^\\top$ and $b=-2$. The positive example is $(2,0)$ and the negative example is $(0,0)$, with labels $+1$ and $-1$, respectively. For each example, compute the functional margin $y(w^\\top x+b)$ and the geometric margin $y(w^\\top x+b)/\\lVert w\\rVert_2$. Which quantities change if I multiply both $w$ and $b$ by $10$?\n\nKeep the decision boundary fixed and rescale the parameters so that the minimum functional margin is $1$. Give the new parameters and the distance between the two margin lines $w^\\top x+b=\\pm 1$. Is the decision boundary already the maximum-margin separator for these two examples?",
+      "zh": "线性分类器参数 $w=(3,4)^\\top$、$b=-2$，正负样本分别为 $(2,0)$、$(0,0)$，标签为 $+1$、$-1$。逐例求函数间隔 $y(w^\\top x+b)$ 和几何间隔 $y(w^\\top x+b)/\\lVert w\\rVert_2$。将 $w$、$b$ 同乘 $10$，哪些量改变？\n\n固定决策边界，缩放参数使最小函数间隔为 $1$。求新参数及两条间隔线 $w^\\top x+b=\\pm 1$ 的距离。当前边界已经是这两个样本的最大间隔分隔面吗？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-24",
+    "subject": "Statistical Estimation and Classification",
+    "track": "core",
+    "title": {
+      "en": "Logistic Regression and Cross-Entropy",
+      "zh": "逻辑回归与交叉熵"
+    },
+    "prompt": {
+      "en": "A binary classifier has logit $z=wx+b$. The two examples $(x,y)$ are $(-1,0)$ and $(1,1)$. Starting from $w=b=0$, take one gradient descent step using mean binary cross-entropy and a learning rate of $0.4$. Show how each example contributes to the gradient with respect to its logit, then give the updated parameters.\n\nIf I concatenate the batch with a copy of itself, does the update change under `mean` reduction? If I switch to `sum` reduction on the four-example batch, what learning rate gives the same parameters as in the original update?",
+      "zh": "二分类 logit 为 $z=wx+b$，两个样本 $(x,y)$ 分别为 $(-1,0)$ 和 $(1,1)$。从 $w=b=0$ 出发，对平均二元交叉熵以学习率 $0.4$ 做一步梯度下降。列出各样本对自身 logit 梯度的贡献和更新后的参数。\n\n将批次与其副本拼接，在 `mean` 归约下更新会变吗？四样本批次改用 `sum` 归约，取何学习率才与原更新一致？"
+    },
+    "reference": null
+  },
+  {
+    "id": "T-09",
+    "subject": "Statistical Estimation and Classification",
+    "track": "core",
+    "title": {
+      "en": "Prior shift and asymmetric costs",
+      "zh": "类别先验变化与代价敏感决策"
+    },
+    "prompt": {
+      "en": "A detector alarms on defective items with probability $0.9$ and on good ones with probability $0.05$ on both lines. Defect rates are $0.01$ and $0.20$. Compute posterior defect probabilities with and without an alarm on each line. Releasing a defect costs $8$, rejecting a good item costs $2$, correct decisions cost nothing. Derive the posterior rejection threshold, list all four decisions and compare with picking the more probable class.",
+      "zh": "生产线检测器对缺陷件报警的概率为 $0.9$，对良品误报的概率为 $0.05$。两条生产线的缺陷率分别为 $0.01$ 和 $0.20$，条件报警概率相同。分别求报警和未报警时的缺陷后验概率。错放一个缺陷件损失 $8$，误退一个良品损失 $2$，正确决定无损失。推导退回的后验阈值，列出两条线在两种信号下的决策，并和取后验较大类别的规则比较。"
+    },
+    "reference": {
+      "source": "UC Berkeley · Data 8 · Computational and Inferential Thinking",
+      "url": "https://inferentialthinking.com/chapters/18/1/more-likely-than-not-binary-classifier/",
+      "locator": "§18.1.3 Bayes’ Rule",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "L-03",
+    "subject": "State-Space and Sequence Models",
+    "track": "core",
+    "title": {
+      "en": "Vector States and Matrix Weights",
+      "zh": "向量状态与矩阵权重"
+    },
+    "prompt": {
+      "en": "In a linear state-space model, $h_t$ and $x_t$ are both $2\\times 1$ column vectors. The equations are\n\n$$h_t=A h_{t-1}+B x_t,\\qquad y_t=C h_t.$$\n\nThe weight matrices are\n\n$$A=\\begin{bmatrix}1&1\\\\0&2\\end{bmatrix},\\qquad B=\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix},\\qquad C=\\begin{bmatrix}2&-1\\end{bmatrix}.$$\n\nStart with $h_0=(0,0)^\\top$. The inputs, in order, are $x_1=(1,0)^\\top$, $x_2=(0,1)^\\top$, and $x_3=(0,0)^\\top$. Compute $h_1$, $h_2$, and $h_3$ and their corresponding outputs step by step. Then write down the impulse response matrices at lags $0$, $1$, and $2$, give their shapes, and check the outputs by convolution.\n\nNow change only the initial state to $h_0=(1,-1)^\\top$. Checking only $y_2$ gives the same value as before. Does the original convolution formula still hold at every step? Derive the extra term due to the initial state, check all three outputs, and explain why testing only the second step misses the error.",
+      "zh": "线性状态空间模型中 $h_t$ 和 $x_t$ 均为 $2\\times 1$ 列向量。方程和权重如下。\n\n$$h_t=A h_{t-1}+B x_t,\\qquad y_t=C h_t.$$\n\n$$A=\\begin{bmatrix}1&1\\\\0&2\\end{bmatrix},\\qquad B=\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix},\\qquad C=\\begin{bmatrix}2&-1\\end{bmatrix}.$$\n\n初态 $h_0=(0,0)^\\top$，依次输入 $x_1=(1,0)^\\top$、$x_2=(0,1)^\\top$、$x_3=(0,0)^\\top$。逐步求 $h_1$、$h_2$、$h_3$ 和对应输出。写出滞后 $0$、$1$、$2$ 的冲激响应矩阵及形状，用卷积核验输出。\n\n仅将初态改为 $h_0=(1,-1)^\\top$。只核验 $y_2$ 时结果不变，能否据此沿用原卷积公式？推导初态附加项，核对三个输出并解释仅测第二步为何漏错。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-08",
+    "subject": "State-Space and Sequence Models",
+    "track": "core",
+    "title": {
+      "en": "Variable-Length RNNs and Padding",
+      "zh": "变长循环网络与填充"
+    },
+    "prompt": {
+      "en": "A unidirectional linear RNN follows $h_t=2h_{t-1}+x_t+1$ with $h_0=0$. Right-pad the sequences `[1, 2]` and `[3]` with zeros to length $2$. List the hidden states at each step. Compare taking the last column of the batched output with using each sequence's true length to select its final state.\n\nIf I left-pad the shorter sequence to get `[0, 3]`, will its final state match the one I get by processing `[3]` alone? Give an update rule that leaves the state unchanged at padding steps.",
+      "zh": "单向线性 RNN 满足 $h_t=2h_{t-1}+x_t+1$，$h_0=0$。将 `[1, 2]` 和 `[3]` 右补零至长度 $2$，列出每步隐状态，比较批输出取末列和按各自真实长度取末状态。\n\n短序列左补零为 `[0, 3]` 后，末状态与单独处理 `[3]` 相同吗？给出填充步保持状态不变的更新规则。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-11",
+    "subject": "State-Space and Sequence Models",
+    "track": "core",
+    "title": {
+      "en": "Backpropagation Through Time and Truncation",
+      "zh": "时间反传与截断"
+    },
+    "prompt": {
+      "en": "Run the scalar recurrence $h_t=w h_{t-1}+1$ for three steps, starting from $h_0=0$. The loss is $L=h_3$. Expand $h_3$, compute the loss and its gradient with respect to $w$ at $w=2$, and show the contribution to the gradient from each use of $w$.\n\nIf I change the final step to $h_3=w\\cdot\\operatorname{detach}(h_2)+1$, what are the forward value and gradient at $w=2$? Why would a test at $w=0$ alone fail to detect the missing gradient contribution?",
+      "zh": "标量递推 $h_t=w h_{t-1}+1$ 从 $h_0=0$ 开始运行三步，损失为 $L=h_3$。展开 $h_3$，求损失及其对 $w$ 的梯度（取 $w=2$），逐次列出共享 $w$ 的梯度贡献。\n\n末步改成 $h_3=w\\cdot\\operatorname{detach}(h_2)+1$，在 $w=2$ 时前向值和梯度是多少？为何只测 $w=0$ 会漏掉缺失的梯度项？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-X1",
+    "subject": "State-Space and Sequence Models",
+    "track": "core",
+    "title": {
+      "en": "State Matrices and Batched Multiplication",
+      "zh": "批量矩阵乘法的方向"
+    },
+    "prompt": {
+      "en": "For a single sequence, the column vectors obey $h_t=A h_{t-1}+B x_t$ and $y_t=C h_t$, with\n\n$$A=\\begin{bmatrix}1&1\\\\0&2\\end{bmatrix},\\qquad B=\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix},\\qquad C=\\begin{bmatrix}2&-1\\end{bmatrix}.$$\n\nProcess three sequences in parallel. Each row stores the transpose of one sequence's column vector. The initial states and first inputs are\n\n$$H_0=\\begin{bmatrix}1&-1\\\\0&1\\\\2&0\\end{bmatrix},\\qquad X_1=\\begin{bmatrix}1&0\\\\0&1\\\\1&-1\\end{bmatrix}.$$\n\nWrite the batched update as a single matrix expression. Compute $H_1$ and $Y_1$ and give their shapes.\n\nThis code runs without errors.\n\n```python\nH0 @ A + X1 @ B\n```\n\nUse the first row to show what goes wrong. Then write a PyTorch test comparing the batched result with the results of processing each sequence separately using column vectors. Why might testing only symmetric weight matrices miss the bug?",
+      "zh": "单序列列向量满足 $h_t=A h_{t-1}+B x_t$ 和 $y_t=C h_t$，其中\n\n$$A=\\begin{bmatrix}1&1\\\\0&2\\end{bmatrix},\\qquad B=\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix},\\qquad C=\\begin{bmatrix}2&-1\\end{bmatrix}.$$\n\n三条序列并行，每行存一条序列列向量的转置，初态和首次输入如下。\n\n$$H_0=\\begin{bmatrix}1&-1\\\\0&1\\\\2&0\\end{bmatrix},\\qquad X_1=\\begin{bmatrix}1&0\\\\0&1\\\\1&-1\\end{bmatrix}.$$\n\n用一个矩阵式写批更新，计算 $H_1$、$Y_1$ 并给出形状。\n\n以下代码能运行。\n\n```python\nH0 @ A + X1 @ B\n```\n\n用首行展示错误。写 PyTorch 测试与逐条列向量计算对照。为何只测对称权重可能漏错？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-X2",
+    "subject": "State-Space and Sequence Models",
+    "track": "core",
+    "title": {
+      "en": "Two-Step Gradients for a Shared Weight Matrix",
+      "zh": "共享矩阵的两步梯度"
+    },
+    "prompt": {
+      "en": "The two steps of the recurrence $h_t=A h_{t-1}+B x_t$ share the same matrix $A$. Let\n\n$$A=\\begin{bmatrix}1&1\\\\0&2\\end{bmatrix},\\qquad B=\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix},\\qquad C=\\begin{bmatrix}2&-1\\end{bmatrix}.$$\n\nUse $h_0=(1,0)^\\top$, $x_1=(1,0)^\\top$, and $x_2=(0,1)^\\top$. The scalar loss is $L=C h_2$. Compute $h_1$, $h_2$, and $L$ by hand. Then find the $2\\times 2$ gradient matrix $\\partial L/\\partial A$, showing the contribution from each time step separately.\n\nI called `detach()` on $h_1$ before computing the second step. How does this affect the forward loss and the matrix gradient? Write PyTorch code to check both cases using the same initial values and two independent computation graphs. Make sure gradients do not accumulate across the two runs.",
+      "zh": "递推 $h_t=A h_{t-1}+B x_t$ 的两步共享 $A$。设\n\n$$A=\\begin{bmatrix}1&1\\\\0&2\\end{bmatrix},\\qquad B=\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix},\\qquad C=\\begin{bmatrix}2&-1\\end{bmatrix}.$$\n\n取 $h_0=(1,0)^\\top$、$x_1=(1,0)^\\top$、$x_2=(0,1)^\\top$，标量损失 $L=C h_2$。手算 $h_1$、$h_2$、$L$，求 $2\\times 2$ 梯度矩阵 $\\partial L/\\partial A$，分列两个时间步的贡献。\n\n第二步前调用 `detach()` 截断 $h_1$，前向损失和矩阵梯度如何变化？写 PyTorch 代码以相同初值、两个独立计算图核验，避免两次运行之间累积梯度。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-04",
+    "subject": "Reinforcement Learning",
+    "track": "core",
+    "title": {
+      "en": "Markov Decision Processes and Bellman Equations",
+      "zh": "同步价值迭代与决策时限"
+    },
+    "prompt": {
+      "en": "In state $S$, I can either take a reward of $3$ and terminate or move to $T$ for an immediate reward of $0$. The only action in $T$ pays $5$ and ends the episode. The discount factor is $0.8$, and all initial values are zero. Run two rounds of synchronous value iteration. For each round, report the updated $V(S)$ and $V(T)$ and the greedy action in $S$. Choose the action using the old values used for that round's update.\n\nAn implementation obtained $V(S)=4$ in the first round by updating $T$ first and then using its new value to update $S$. How do you explain this result? Does it still represent the optimal value with just one decision left?",
+      "zh": "在 $S$ 可获 $3$ 并终止，或转到 $T$ 并立即获 $0$。$T$ 的唯一动作获 $5$ 并终止。折扣 $0.8$，初值全零。同步价值迭代两轮，每轮报告更新后的 $V(S)$、$V(T)$ 和 $S$ 的贪心动作，用本轮更新所用的旧值选动作。\n\n若第一轮得到 $V(S)=4$，原因是先更新 $T$ 再用新值更新 $S$，如何解释？这还是只剩一次决策时的最优价值吗？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-05",
+    "subject": "Reinforcement Learning",
+    "track": "core",
+    "title": {
+      "en": "TD(0) and Full-Episode Returns",
+      "zh": "TD(0) 与整回合回报"
+    },
+    "prompt": {
+      "en": "Every episode follows the same path. The transition from $B$ to $C$ pays $-1$, the transition from $C$ to $D$ pays $-1$, and exiting from $D$ pays $10$. Initialize all values to zero and set $\\alpha=\\gamma=1$. Apply online TD(0) updates in the order the transitions occur. Report $(V(B),V(C),V(D))$ at the end of each of the first two episodes.\n\nAt the end of which episode does $V(B)$ first reflect the terminal reward? If I switch to full-return updates at the end of each episode and keep $\\alpha=1$, what values do I get after the first episode?",
+      "zh": "每回合路径固定，从 $B$ 到 $C$ 得 $-1$，从 $C$ 到 $D$ 得 $-1$，从 $D$ 退出得 $10$。价值初始为零，$\\alpha=\\gamma=1$。按转移顺序在线更新 TD(0)，报告前两回合各自结束时的 $(V(B),V(C),V(D))$。\n\n第几回合结束时 $V(B)$ 首次体现终止奖励？改为回合末按完整回报更新，保持 $\\alpha=1$，第一回合后各值是多少？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-06",
+    "subject": "Reinforcement Learning",
+    "track": "core",
+    "title": {
+      "en": "Q-Learning and SARSA",
+      "zh": "Q-learning 与 SARSA"
+    },
+    "prompt": {
+      "en": "Initially, $Q(s,a)=0$. Taking action $a$ earns a reward of $-1$. The two actions in the next state have estimated values of $8$ and $2$, and the behavior policy selects them with probabilities $0.75$ and $0.25$, respectively. With $\\alpha=0.5$ and $\\gamma=0.8$, compute the updated $Q(s,a)$ under Q-learning and Expected SARSA.\n\nThe behavior policy actually selected the second action. What value would ordinary SARSA give after this update? If the transition had instead ended the episode, what value would each of the three methods give?",
+      "zh": "初始 $Q(s,a)=0$，动作 $a$ 得 $-1$。下一状态两动作估值为 $8$ 和 $2$，行为策略分别以 $0.75$ 和 $0.25$ 的概率选择。取 $\\alpha=0.5$、$\\gamma=0.8$，分别用 Q-learning 和 Expected SARSA 计算更新后的 $Q(s,a)$。\n\n实际选了第二个动作，普通 SARSA 更新得到多少？若转移直接终止，三种方法各得多少？"
+    },
+    "reference": null
+  },
+  {
+    "id": "T-07",
+    "subject": "Reinforcement Learning",
+    "track": "core",
+    "title": {
+      "en": "Maintenance policy improvement",
+      "zh": "设备维修的策略评价与改进"
+    },
+    "prompt": {
+      "en": "A machine is good $G$ or worn $W$. Running in $G$ pays $4$ then leads to either state with equal probability. Running in $W$ pays $1$ and stays there. Servicing in either state pays $-2$ and returns to $G$. With infinite horizon and discount $0.9$, solve linear equations for the always-run policy. Improve greedily and synchronously once, evaluate exactly again and check for further improvement. How would considering immediate rewards alone affect maintenance?",
+      "zh": "一台设备有正常 $G$、磨损 $W$ 两个状态。在 $G$ 运行立即得 $4$，下一步以相同概率进入 $G$ 或 $W$；在 $W$ 运行得 $1$ 并留在 $W$。两状态均可检修，立即得 $-2$ 并回到 $G$。折扣为 $0.9$，过程无限长。从始终运行的策略出发，解线性方程求两个状态价值。同步执行一次贪心策略改进，再精确评价新策略，检验还需不需要改进。最后说明为什么单看当步收益会影响检修决定。"
+    },
+    "reference": {
+      "source": "UC Berkeley · CS 188",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/policies-iteration.html",
+      "locator": "§4.4 Policy Iteration",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "T-08",
+    "subject": "Reinforcement Learning",
+    "track": "core",
+    "title": {
+      "en": "Waiting for discovery",
+      "zh": "探索成本与首次发现时间"
+    },
+    "prompt": {
+      "en": "A single state resets after each of four possible actions. Initial estimates are $(1,0,0,0)$ and deterministic rewards $(1,0,0,3)$. Replace the chosen estimate with its latest reward. Independently each step, explore uniformly over all four with probability $0.2$, otherwise act greedily. Derive the distribution and mean waiting time to first select action four and the probability of missing it for ten steps. After discovery find expected reward and regret per step relative to optimal play. What happens long term without exploration?",
+      "zh": "单状态任务有四个动作，每次选择结束后重置。初始估值为 $(1,0,0,0)$，实际确定奖励为 $(1,0,0,3)$，被选动作的估值更新为其最近一次奖励。以 $0.2$ 概率在全部四个动作中均匀探索，其余时间贪心。各步随机数独立。推导首次选到第四个动作的等待时间分布、期望以及前十步均未发现它的概率。发现后每步期望奖励和相对于最优策略的期望损失是多少？若从不探索，长期结果如何？"
+    },
+    "reference": {
+      "source": "UC Berkeley · CS 188",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/rl/eae.html",
+      "locator": "§5.4.1 ε-Greedy Policies",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "L-13",
+    "subject": "Numerical Computing and Model Training",
+    "track": "core",
+    "title": {
+      "en": "A Multilayer Perceptron for MNIST",
+      "zh": "MNIST 多层感知机"
+    },
+    "prompt": {
+      "en": "The input has shape `[B, 1, 28, 28]`. Flatten each image, then apply three fully connected layers with $64$, $32$, and $10$ output units, respectively. Each layer has a bias, and the first two are each followed by a ReLU. Implement the network in PyTorch and list the output shape and parameter count of each layer.\n\nIf I apply softmax to the output before passing it to `CrossEntropyLoss`, what loss am I actually computing? Compare this with passing the logits directly. Test both approaches on an all-zero logit vector and on $(4,0,\\ldots,0)$, using the first class as the target in both cases.",
+      "zh": "输入形状为 `[B, 1, 28, 28]`。逐图展平后接输出宽度为 $64$、$32$、$10$ 的全连接层，各带偏置，前两层后接 ReLU。用 PyTorch 实现并列出每层输出形状和参数量。\n\n先做 softmax 再送入 `CrossEntropyLoss` 实际计算什么损失？与直接传 logits 比较，分别测试全零向量和 $(4,0,\\ldots,0)$，目标均为第一类。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-14",
+    "subject": "Numerical Computing and Model Training",
+    "track": "core",
+    "title": {
+      "en": "CNN Spatial Dimensions and Parameter Counts",
+      "zh": "卷积网络的尺寸与参数"
+    },
+    "prompt": {
+      "en": "The input has shape `[B, 3, 32, 32]`. Apply a convolution with six $5\\times 5$ filters, stride $1$, and no padding. Follow it with a ReLU and $2\\times 2$ pooling with stride $2$. Flatten the result and use a linear layer to predict $10$ classes. Both the convolution and the linear layer have biases. Compute all intermediate shapes and the total number of parameters.\n\nIf I resize the images in the same batch to $28\\times 28$, why does the original linear layer fail? To handle both resolutions with one model, insert adaptive average pooling with a $4\\times 4$ output before flattening. Specify the new linear layer and recompute the total parameter count.",
+      "zh": "输入 `[B, 3, 32, 32]`，用六个 $5\\times 5$ 卷积核，步幅 $1$，无填充。接 ReLU 及 $2\\times 2$ 池化，步幅 $2$。展平后接线性层预测 $10$ 类。卷积和线性层均带偏置，求各步形状和总参数量。\n\n同批图像改为 $28\\times 28$ 后为何原线性层失效？为兼容两种分辨率，展平前插入输出 $4\\times 4$ 的自适应平均池化，写出新线性层并重算总参数量。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-18",
+    "subject": "Numerical Computing and Model Training",
+    "track": "core",
+    "title": {
+      "en": "NumPy Broadcasting and Standardization",
+      "zh": "NumPy 广播与标准化"
+    },
+    "prompt": {
+      "en": "Given the floating-point matrix\n\n$$X=\\begin{bmatrix}2&7&2\\\\4&7&6\\end{bmatrix},$$\n\nstandardize each column using its population standard deviation. Leave constant columns unchanged. Compute the output by hand, then implement the operation in NumPy without loops. Your code must leave `X` unchanged and produce no division-by-zero warnings.\n\nNow change the convention so that constant columns become zero. Change only the values at positions where the division writes no result. Explain how to initialize the output array and write one assertion for each convention.",
+      "zh": "给定浮点矩阵\n\n$$X=\\begin{bmatrix}2&7&2\\\\4&7&6\\end{bmatrix},$$\n\n按列用总体标准差做标准化，常数列保持不变。手算结果并用无循环 NumPy 实现，不得修改 `X` 或产生除零警告。\n\n改为常数列置零，只改除法未写入的位置。解释如何初始化输出数组，并为两种约定各写一条断言。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-19",
+    "subject": "Numerical Computing and Model Training",
+    "track": "core",
+    "title": {
+      "en": "Automatic Differentiation and Gradient Accumulation",
+      "zh": "自动微分与梯度累积"
+    },
+    "prompt": {
+      "en": "A custom layer $R$ returns its input unchanged in the forward pass and multiplies the incoming gradient by $-0.5$ in the backward pass. Let $x=2$ be a scalar and $L=x^2+3R(x)$. Compute the loss and the value of `x.grad` after one call to `backward()`. Draw the two gradient paths clearly.\n\nStarting again with empty gradients, recompute $L$ before each of two consecutive backward passes without clearing the gradient between them. What is the final value of `x.grad`? Why would a finite-difference check of the forward loss give a different value?",
+      "zh": "自定义层 $R$ 前向原样返回输入，反向将传入梯度乘以 $-0.5$。标量 $x=2$，$L=x^2+3R(x)$。求损失和梯度 `x.grad`（调用一次 `backward()` 后），画清两条梯度路径。\n\n从空梯度开始连续反传两次，每次重新计算 $L$ 且中途不清梯度，最终 `x.grad` 为多少？为何对前向损失做有限差分会得到不同结果？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-20",
+    "subject": "Numerical Computing and Model Training",
+    "track": "core",
+    "title": {
+      "en": "Learning Rates and Controlled Experiments",
+      "zh": "学习率与对照实验"
+    },
+    "prompt": {
+      "en": "A training set has $240$ examples. Keep the final batch even if it is incomplete. Run A uses a batch size of $12$, and run B uses $60$. Both run for $10$ epochs. How many parameter updates does each run make, and how many examples does each process, counting repeated passes? If A stays at $10$ epochs, how many epochs does B need to match A's update count?\n\nI want to isolate the effect of the learning rate. Write pseudocode for an experiment that holds the initial weights, data split, and sample order in each epoch fixed across runs. Explain how reusing the Adam optimizer from a previous run would affect the comparison.",
+      "zh": "训练集有 $240$ 个样本，保留不完整尾批。A、B 批量分别为 $12$ 和 $60$，均训练 $10$ 轮。各更新几次、含重复共处理多少样本？\n\nA 保持 $10$ 轮，B 需几轮才能匹配更新数？写伪代码隔离学习率影响，固定初始权重、划分和每轮样本顺序。沿用上次的 Adam 优化器会如何影响比较？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-15",
+    "subject": "Discrete Mathematics",
+    "track": "core",
+    "title": {
+      "en": "Congruences and Circular Indexing",
+      "zh": "同余与循环索引"
+    },
+    "prompt": {
+      "en": "A circular array has $18$ positions numbered $0$ through $17$. Starting at position $5$, move forward $6$ positions at each step. List all the distinct positions visited before the first return to the starting point. Why is position $6$ unreachable?\n\nSomeone canceled a factor of $6$ on both sides of $6k\\equiv 12\\pmod{18}$ and kept the modulus at $18$. Find a nonnegative integer solution that this procedure misses and explain how to cancel the factor correctly.",
+      "zh": "环形数组有 $18$ 个位置，编号 $0$ 到 $17$。从 $5$ 出发每步前进 $6$ 格，列出首次返回前访问过的不同位置。为何 $6$ 不可达？\n\n若约去因子 $6$，将 $6k\\equiv 12\\pmod{18}$ 两边同时相除却保持模数 $18$ 不变，给出一个被漏掉的非负整数解并说明正确约法。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-16",
+    "subject": "Discrete Mathematics",
+    "track": "core",
+    "title": {
+      "en": "Public-Key Encryption and Round-Trip Verification",
+      "zh": "公钥加密往返验证"
+    },
+    "prompt": {
+      "en": "In a classroom RSA example, the recipient supplies the public key $(n,e)=(55,3)$, and the private exponent $d=27$ is given. If I send the integer $2$, who performs each operation? Use Python's three-argument `pow` to check the ciphertext and the recovered message.\n\nNow use the message $5$, which shares a factor with $55$. Repeat the round-trip check using the given exponents. What does this example establish, and what does it leave unproven?",
+      "zh": "教学用 RSA 示例中，接收方提供公钥 $(n,e)=(55,3)$，已给私钥指数 $d=27$。发送整数 $2$ 时，谁执行各项操作？用 Python 三参数 `pow` 验证密文及还原消息。\n\n换成与模数有公因子的消息 $5$，模数为 $55$。用给定指数重复往返验证。该例验证了什么，又有哪些结论尚未证明？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-17",
+    "subject": "Discrete Mathematics",
+    "track": "core",
+    "title": {
+      "en": "Finite Cyclic Groups and Exponents",
+      "zh": "有限循环群与指数"
+    },
+    "prompt": {
+      "en": "Let $G$ be a cyclic group of order $8$ with generator $g$ and identity $e$. What kind of mathematical object is each of $g$, $g^3$, $3$, and $e$? Explain whether $g^0$ and $g^8$ are equal.\n\nSwitch to additive notation for the same group. How would you write $e$, $g^3$, and $g^8$ in this notation? Why can't we simply treat the integer $3$ and a group element as the same kind of object?",
+      "zh": "设 $G$ 是阶为 $8$ 的循环群，生成元为 $g$，单位元为 $e$。说明 $g$、$g^3$、$3$ 和 $e$ 各是什么类型的数学对象。$g^0$ 与 $g^8$ 是否相等？\n\n同一个群改用加法记号，如何表示 $e$、$g^3$ 和 $g^8$？为什么不能把整数 $3$ 和群元素视为同类对象？"
+    },
+    "reference": null
+  },
+  {
+    "id": "T-05",
+    "subject": "Discrete Mathematics",
+    "track": "core",
+    "title": {
+      "en": "Capacity-constrained allocation",
+      "zh": "带容量限制的样本分配"
+    },
+    "prompt": {
+      "en": "Allocate $12$ identical blocks among four labeled processors with $1$ to $5$ each, recording only counts. Count allocations ignoring the upper bound, then use inclusion-exclusion with it. Can two processors simultaneously exceed capacity? Give a generating function and a coefficient to check your answer. For individually labeled blocks, could you multiply by $12!$? Justify.",
+      "zh": "四台有编号的处理器共享 $12$ 个相同的任务块。每台至少分到 $1$ 块且至多分到 $5$ 块，仅记录每台的块数。先求忽略上限的方案数，再用容斥原理计算可行分配数，明确两台同时超限的情况是否可能。写出生成函数并说明哪个系数能独立核验计数。若任务块具有独立编号，能否把原答案乘以 $12!$？请给出理由。"
+    },
+    "reference": {
+      "source": "Oscar Levin · Discrete Mathematics: An Open Introduction, 4th ed.",
+      "url": "https://discrete.openmathbooks.org/dmoi4/sec_advPIE.html",
+      "locator": "§3.8 Advanced Counting Using PIE",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "T-06",
+    "subject": "Discrete Mathematics",
+    "track": "core",
+    "title": {
+      "en": "Shortest closed inspection",
+      "zh": "巡检路线与最少重复边"
+    },
+    "prompt": {
+      "en": "Undirected roads $AB,BC,CD,DA,AC,CE,EA$ each have length $1$. Starting at $A$, cover every road and return. Use degrees to decide if every road can be used exactly once, giving a route or proof. With $AC$ closed, minimize repeated edges, give a shortest closed walk and prove optimality. With the closure but a free endpoint, how many steps suffice at minimum?",
+      "zh": "园区道路构成无向图，边为 $AB,BC,CD,DA,AC,CE,EA$，每条长度为 $1$。巡检员从 $A$ 出发，需要覆盖每一条道路并回到 $A$。根据顶点度数判断能否恰好走每条边一次，并给出路线或证明。若 $AC$ 封闭，计算最少需要重复的边数，给出最短闭合路线并证明最优。若此时允许任意终点，最少要走几步？"
+    },
+    "reference": {
+      "source": "Oscar Levin · Discrete Mathematics: An Open Introduction, 4th ed.",
+      "url": "https://discrete.openmathbooks.org/dmoi4/sec_gt-paths.html",
+      "locator": "§2.4 Euler Trails and Circuits",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "L-D2",
+    "subject": "Algorithmic Complexity",
+    "track": "core",
+    "title": {
+      "en": "Strassen's Algorithm and Recursion Trees",
+      "zh": "Strassen 算法与递归树"
+    },
+    "prompt": {
+      "en": "I'm multiplying two $513\\times 513$ matrices using Strassen's algorithm. I must pad each dimension to the smallest power of two greater than or equal to $513$. What is the new side length? How many entries does the padding add to each matrix? If the recursion continues down to scalar products, by what factor does the number of leaves increase compared with two $512\\times 512$ inputs?\n\nProve that this padding scheme preserves the asymptotic running time for every positive integer $n$. Why might the measured runtimes for $512$ and $513$ still differ substantially? Design a fair timing experiment to compare them.",
+      "zh": "用 Strassen 算法乘两个 $513\\times 513$ 矩阵，每维补至不小于 $513$ 的最小二次幂。新边长及各矩阵新增元素数是多少？递归至标量乘法时，叶子数是两个 $512\\times 512$ 输入的多少倍？\n\n证明对任意正整数 $n$，此填充不改变渐近时间复杂度。为何 $512$ 与 $513$ 的实测耗时仍可能相差很大？设计公平的计时实验。"
+    },
+    "reference": null
+  },
+  {
+    "id": "T-01",
+    "subject": "Algorithmic Complexity",
+    "track": "core",
+    "title": {
+      "en": "Counting timestamp inversions",
+      "zh": "排序日志中的逆序计数"
+    },
+    "prompt": {
+      "en": "Six records arrive with timestamps $[4,1,3,1,2,5]$. By hand, count pairs in which the earlier arrival has a strictly larger timestamp. Design a merge-based counter supporting duplicates. Explain how to count multiple cross-pairs at once and prove there is no double counting. Derive time and auxiliary space bounds. How should merging change if ties count too?",
+      "zh": "六条采集记录按到达顺序带有时间戳 $[4,1,3,1,2,5]$。系统把先到记录的时间戳严格大于后到记录的情况计为一次乱序。手算总数，设计可处理重复时间戳的归并计数算法，说明合并左右半段时怎样一次累计多对乱序，并证明算法不会重复计数。推导时间和额外空间复杂度，解释若把相等元素也算作乱序，合并规则要怎样改。"
+    },
+    "reference": {
+      "source": "Princeton · Algorithms, 4th ed.",
+      "url": "https://algs4.cs.princeton.edu/22mergesort/Inversions.java.html",
+      "locator": "§2.2 Mergesort · Inversions.java",
+      "type": "example"
+    }
+  },
+  {
+    "id": "T-02",
+    "subject": "Algorithmic Complexity",
+    "track": "core",
+    "title": {
+      "en": "Streaming median",
+      "zh": "在线监控中的中位数"
+    },
+    "prompt": {
+      "en": "Report the running median after each latency arrives, averaging the middle pair for even counts. For $8,2,2,10,4,1$, use a max-heap and a min-heap. Give two invariants and report heap sizes, roots and median after each insertion. Prove insertion with rebalancing preserves the invariants. Analyze total time for $n$ records, query time and storage against re-sorting each prefix.",
+      "zh": "服务每收到一次延迟记录就要报告截至当前所有记录的中位数。偶数项时取中间两数的均值。输入依次为 $8,2,2,10,4,1$。采用最大堆和最小堆，给出两个维持正确性的约束，逐次报告两堆大小、堆顶及中位数。证明插入并再平衡后约束仍成立，分析处理 $n$ 条记录的总时间、查询时间和存储需求，并与每次重新排序比较。"
+    },
+    "reference": {
+      "source": "Princeton · Algorithms, 4th ed.",
+      "url": "https://algs4.cs.princeton.edu/24pq/",
+      "locator": "§2.4 Priority Queues · Binary heap",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "T-03",
+    "subject": "Algorithmic Complexity",
+    "track": "core",
+    "title": {
+      "en": "Updating a spanning tree",
+      "zh": "网络扩容后的生成树"
+    },
+    "prompt": {
+      "en": "Undirected links cost $AB=1, BC=2, CD=3, AD=7, AC=6$. Find a minimum spanning tree. Add $BD$ at costs $1,3,5$ separately. Is the old tree still optimal and is the optimum unique in each case? Generalize the update to inserting one edge given an MST, prove it by exchange and analyze worst-case query and update time using only tree adjacency lists.",
+      "zh": "四个站点之间可铺设无向线路 $AB=1,BC=2,CD=3,AD=7,AC=6$，权重为成本。求一棵最小生成树。新增一条 $BD$ 线路，成本分别考虑 $1,3,5$ 三种情形，判断旧树是否仍最优、最优树是否唯一。将规则推广到已给定一棵最小生成树后插入一条边的情形，用交换论证证明，并分析仅用树的邻接表查询和更新的最坏时间。"
+    },
+    "reference": {
+      "source": "Princeton · Algorithms, 4th ed.",
+      "url": "https://algs4.cs.princeton.edu/43mst/index.php",
+      "locator": "§4.3 Minimum Spanning Trees · Cut property",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "T-04",
+    "subject": "Algorithmic Complexity",
+    "track": "core",
+    "title": {
+      "en": "Negative costs in a workflow",
+      "zh": "有向无环流程中的负代价"
+    },
+    "prompt": {
+      "en": "Directed costs including credits are $S\\to A:2$, $S\\to B:5$, $B\\to A:-6$, $A\\to T:2$, $B\\to T:1$. Give a topological order, trace relaxations and find the cheapest route from $S$ to $T$. Why can permanently settling the vertex with least current distance fail? Prove topological relaxation works with negative edges and derive total adjacency-list complexity including sorting. If $T\\to B$ costs $3$ and is added, is the optimum still finite?",
+      "zh": "一个分阶段作业可沿以下有向边执行，费用包含抵扣。$S\\to A:2$，$S\\to B:5$，$B\\to A:-6$，$A\\to T:2$，$B\\to T:1$。给出拓扑序并逐步松弛，求从 $S$ 到 $T$ 的最便宜路径。解释为什么将当前距离最小的顶点永久定型、且不再处理它的做法会出错。证明拓扑顺序允许负边，并在邻接表上推导含排序的总复杂度。若加入 $T\\to B:3$，重新判断是否存在有限最优费用。"
+    },
+    "reference": {
+      "source": "Princeton · Algorithms, 4th ed.",
+      "url": "https://algs4.cs.princeton.edu/44sp/",
+      "locator": "§4.4 Shortest Paths · Acyclic edge-weighted digraphs",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "L-O02",
+    "subject": "SGD and Optimization",
+    "track": "core",
+    "title": {
+      "en": "Sampling Bias and Reweighting",
+      "zh": "采样偏差与重加权"
+    },
+    "prompt": {
+      "en": "At a fixed parameter value, three examples have scalar gradients of $-2$, $1$, and $7$. The objective is the arithmetic mean of the three losses. I sample one example with probabilities $1/2$, $1/3$, and $1/6$, respectively, and use its gradient directly. What is the expected value of this gradient estimate? How does it differ from the full gradient?\n\nI can't change the sampling probabilities. Can you construct an unbiased estimator using only the sampled index, its sampling probability, and its gradient? List the three possible values and verify the expectation.",
+      "zh": "固定参数下三个样本的标量梯度为 $-2$、$1$、$7$，目标为损失算术平均。以 $1/2$、$1/3$、$1/6$ 的概率分别抽取一个样本并直接使用其梯度，期望是多少？与全梯度差多少？\n\n保持概率不变，仅用抽中下标、其概率和梯度构造无偏估计量。列出三个可能取值并验证期望。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O05",
+    "subject": "SGD and Optimization",
+    "track": "core",
+    "title": {
+      "en": "Unequal Microbatches and Gradient Accumulation",
+      "zh": "不等微批与梯度累积"
+    },
+    "prompt": {
+      "en": "I split a batch into two microbatches of $4$ examples and $1$ example. Evaluated at the same parameter value, the gradients of their respective mean losses are $2$ and $12$. What is the gradient of the mean loss over the entire batch? What do I get if I divide each microbatch's mean loss by $2$ before backpropagating and accumulate the gradients?\n\nWrite PyTorch pseudocode that performs one backward pass per microbatch and a single parameter update, matching a backward pass on the mean loss over all five examples. If the model uses BatchNorm in training mode, why might correcting the microbatch weights alone be insufficient?",
+      "zh": "一批拆成分别含 $4$ 和 $1$ 个样本的两个微批。在同一参数处，各微批平均损失的梯度分别是 $2$ 和 $12$。求整批平均损失的梯度。若各微批平均损失先除以 $2$ 再反传并累积，得到多少？\n\n写 PyTorch 伪代码，每个微批反传一次，只更新一次参数，匹配五样本平均损失的一次反传。若用训练态 BatchNorm，为什么只修正微批权重可能还不够？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O06",
+    "subject": "SGD and Optimization",
+    "track": "core",
+    "title": {
+      "en": "Constant Step Sizes and Stochastic Fluctuations",
+      "zh": "固定步长与随机波动"
+    },
+    "prompt": {
+      "en": "At each step, independently draw $a$ uniformly from $\\{-1,1\\}$. The sample loss is $(w-a)^2/2$. Start at $w_0=0$ with a learning rate of $1/2$. Write the SGD recurrence, find the distribution of $w_1$, and compute $\\mathbb{E}[w_t]$ for any $t$. Does this mean the iterates stay at the optimum at every step?\n\nDerive a recurrence for $\\mathbb{E}[w_t^2]$ and find its limit. Then replace the learning rate with a constant $\\eta\\in(0,2)$ and give the general formula for the limit. What happens if both examples have $a=0$ instead?",
+      "zh": "每步独立抽取 $a$，在 $\\{-1,1\\}$ 上均匀分布。样本损失为 $(w-a)^2/2$，初值 $w_0=0$，学习率 $1/2$。写 SGD 递推，求 $w_1$ 的分布及期望 $\\mathbb{E}[w_t]$（任意 $t$）。这意味着每步都停在最优点吗？\n\n推导 $\\mathbb{E}[w_t^2]$ 的递推及极限。学习率换成常数 $\\eta\\in(0,2)$，给出极限通式。若两个样本均为 $a=0$ 呢？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O09",
+    "subject": "SGD and Optimization",
+    "track": "core",
+    "title": {
+      "en": "The Descent Lemma and Convergence Guarantees",
+      "zh": "下降引理与收敛保证"
+    },
+    "prompt": {
+      "en": "Suppose $f$ is differentiable, its gradient is $L$-Lipschitz for some $L>0$, and $f$ is bounded below by $f^*$. Do not assume convexity. Run gradient descent with step size $1/L$. Starting from the quadratic upper bound implied by smoothness, derive a bound on the decrease in one step. Then give an upper bound on the smallest squared gradient norm over the first $T$ iterations.\n\nFor $f(x)=(x^2-1)^2$, the gradient vanishes at the origin. Does this function satisfy all the assumptions above and serve as a counterexample to the claim that every stationary point is a global minimizer? If an assumption fails, give another function that has a globally Lipschitz gradient, is bounded below, and has a stationary point that is not a global minimizer.",
+      "zh": "设 $f$ 可微，梯度是 $L$-Lipschitz 的，$L>0$，$f$ 有下界 $f^*$，不假定凸性。用步长 $1/L$ 做梯度下降。从光滑性给出的二次上界推导单步下降量的界，再给出前 $T$ 次迭代最小梯度范数平方的上界。\n\n$f(x)=(x^2-1)^2$ 在原点梯度为零。它满足上述全部假设且能反驳每个驻点均为全局极小点的说法吗？若有假设不满足，另举有下界、梯度全局 Lipschitz 且有非全局极小驻点的函数。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O12",
+    "subject": "SGD and Optimization",
+    "track": "core",
+    "title": {
+      "en": "Interpreting Training Logs Across Batch Sizes",
+      "zh": "不同批量的训练日志"
+    },
+    "prompt": {
+      "en": "The same MLP was trained on $800$ training examples for $1{,}500$ epochs at a learning rate of $0.01$, keeping the last batch of each epoch even when it was incomplete. The supplied logs are as follows.\n\n- **Batch size 1** — 96.5% final test accuracy in about 24.24 seconds.\n- **Batch size 32** — 99.0% in about 1.06 seconds.\n- **Batch size 128** — 97.0% in about 0.53 seconds.\n- **Batch size 800** — 86.5% in about 0.20 seconds.\n\nCompute the number of parameter updates in each run. For batch size $128$, why can't I simply divide the total number of examples processed across all epochs by $128$?\n\nAnother log shows a final test accuracy of 97.5% with the batch size still at $800$ and only the learning rate changed to $0.1$. Assess the claim that smaller batches always generalize better. Design a fairer follow-up experiment and explain how you would use the validation set, test set, random seeds, and computational budget.",
+      "zh": "同一 MLP 在 $800$ 个训练样本上训练 $1{,}500$ 轮，学习率 $0.01$，保留每轮不完整尾批。以下为最终测试准确率和近似耗时。\n\n- **批量 1** 为 96.5%，24.24 秒。\n- **批量 32** 为 99.0%，1.06 秒。\n- **批量 128** 为 97.0%，0.53 秒。\n- **批量 800** 为 86.5%，0.20 秒。\n\n计算各组更新次数。批量为 $128$ 时为何不能直接把所有轮次处理的样本总数除以 $128$？\n\n另一日志仍取批量 $800$，只把学习率改为 $0.1$，最终测试准确率为 97.5%。如何评价小批量总能改善泛化的结论？设计更公平的后续实验，说明验证集、测试集、随机种子和计算预算的使用方法。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-D1",
+    "subject": "State-Space and Sequence Models",
+    "track": "extended",
+    "title": {
+      "en": "Padding, Masking, and Sequence Packing",
+      "zh": "序列拼接与掩码"
+    },
+    "prompt": {
+      "en": "Two supervised sequences already have their inputs and targets aligned. They contain $6$ and $4$ real positions, respectively. In each sequence, the first $2$ positions are instruction tokens excluded from the loss, and the remaining real positions are valid targets. Pad both sequences to length $6$. Count the valid targets, ignored instruction positions, and padding positions across the batch.\n\nNow pack the two unpadded sequences into a single row of length $10$. Does a standard lower-triangular attention mask keep the two examples independent? Use the query index $i$, key index $j$, and example IDs to state exactly when attention is allowed. What boundary must you also handle when constructing next-token labels?",
+      "zh": "两条监督序列的输入与目标已对齐，真实长度分别为 $6$、$4$。每条前 $2$ 个指令位置不计损失，其余真实位置均为有效目标。都填充至 $6$，统计全批有效目标、忽略的指令和填充位置数。\n\n去填充后拼成长度 $10$ 的一行，标准下三角注意力掩码能否保持独立？用查询下标 $i$、键下标 $j$ 和样本 ID 写出允许注意的精确条件。构造下一词元标签还应处理什么边界？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-12",
+    "subject": "State-Space and Sequence Models",
+    "track": "extended",
+    "title": {
+      "en": "Matrix Powers and State Stability",
+      "zh": "矩阵幂与状态稳定性"
+    },
+    "prompt": {
+      "en": "Consider the following state sequence.\n\n$$A=\\begin{bmatrix}-1&2\\\\0&-1\\end{bmatrix},\\qquad h_0=(0,1)^\\top,\\qquad h_n=A^n h_0.$$\n\nFind the eigenvalues of $A$, compute $h_1$ and $h_2$, and derive a formula for $A^n$. Is the sequence of states bounded?\n\nNow let $h_0=(a,b)^\\top$. Which initial states yield bounded trajectories? Which of those trajectories converge?",
+      "zh": "考虑状态序列\n\n$$A=\\begin{bmatrix}-1&2\\\\0&-1\\end{bmatrix},\\qquad h_0=(0,1)^\\top,\\qquad h_n=A^n h_0.$$\n\n求 $A$ 的特征值，计算 $h_1$、$h_2$，推导 $A^n$ 的公式。状态序列有界吗？\n\n若 $h_0=(a,b)^\\top$，哪些初态的轨迹有界？其中哪些收敛？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O01",
+    "subject": "SGD and Optimization",
+    "track": "extended",
+    "title": {
+      "en": "Full-Batch and Single-Example Updates",
+      "zh": "全批量与单样本更新"
+    },
+    "prompt": {
+      "en": "Minimize $f(w)=\\big((w-1)^2+(2w-4)^2\\big)/2$ starting at $w=0$ with a learning rate of $0.1$. Treat $f$ as the mean of two squared losses. What value of $w$ do you get after one full-batch gradient descent step? If you sample one of the two losses uniformly for a single SGD step, give both possible values of $w$ and their expectation.\n\nAn implementation divides the single-example gradient by $2$ again because the objective contains a factor of $1/2$. Use the expected update to explain the effect of this change. Write the correct SGD update for an objective that averages $n$ sample losses.",
+      "zh": "最小化 $f(w)=\\big((w-1)^2+(2w-4)^2\\big)/2$，初值 $w=0$，学习率 $0.1$。将 $f$ 视作两个平方损失的均值，全批量梯度下降一步后的 $w$ 是多少？均匀抽一个损失做一步 SGD，给出 $w$ 的两种取值和期望。\n\n若单样本梯度再除以 $2$，理由是目标含 $1/2$，用期望更新解释影响。写出平均 $n$ 个样本损失时的正确 SGD 更新。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O03",
+    "subject": "SGD and Optimization",
+    "track": "extended",
+    "title": {
+      "en": "Batch Size and Gradient Variance",
+      "zh": "批量与梯度方差"
+    },
+    "prompt": {
+      "en": "At a fixed parameter value, four examples have scalar gradients of $0$, $0$, $4$, and $4$. Draw two examples independently and uniformly with replacement. Use their average gradient as the estimate. Find the distribution, expectation, and variance of the batch mean.\n\nWhat is the variance if I sample two distinct examples uniformly without replacement? What if I draw one example and use two copies of it as my batch? Explain why all three implementations have the same tensor shape but yield different variances.",
+      "zh": "固定参数下四个样本的标量梯度为 $0$、$0$、$4$、$4$。独立均匀有放回抽两个，求平均梯度的分布、期望和方差。\n\n改为均匀无放回抽两个不同样本，方差是多少？抽一个复制两份呢？解释为何张量形状相同但方差不同。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O04",
+    "subject": "SGD and Optimization",
+    "track": "extended",
+    "title": {
+      "en": "How Update Order Affects SGD",
+      "zh": "SGD 的更新顺序"
+    },
+    "prompt": {
+      "en": "The two sample losses are $\\ell_1(w)=(w-1)^2/2$ and $\\ell_2(w)=(w-3)^2/2$. Starting at $w_0=0$ with a learning rate of $0.5$, run one epoch of single-example SGD in the order $1\\to 2$. Repeat from the same starting point in the order $2\\to 1$. What final parameter value do you get in each case?\n\nWhat if I evaluate both gradients at $w_0$ and take a single step using their mean? If I double the learning rate for that single step, can I reproduce either of the two sequential results exactly?",
+      "zh": "样本损失为 $\\ell_1(w)=(w-1)^2/2$、$\\ell_2(w)=(w-3)^2/2$。从 $w_0=0$ 出发，学习率 $0.5$，按 $1\\to 2$ 做一轮单样本 SGD。相同初值改按 $2\\to 1$ 重跑。各自最终参数是多少？\n\n若两个梯度均在 $w_0$ 计算并取平均更新一次呢？该步学习率加倍能精确复现任一次序的结果吗？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O07",
+    "subject": "SGD and Optimization",
+    "track": "extended",
+    "title": {
+      "en": "The Stability Range of the Learning Rate",
+      "zh": "学习率稳定区间"
+    },
+    "prompt": {
+      "en": "Use gradient descent with a fixed step size to minimize $f(x,y)=(x^2+10y^2)/2$, starting at $(1,1)$. Derive a closed-form expression for the iterate after $k$ steps. Find the range of positive step sizes for which both coordinates converge to zero.\n\nWhat happens when the step size is exactly $0.2$? What false conclusion might a training program reach if it checks only the change in loss between successive steps? Why would starting from $(1,0)$ hide the problem?",
+      "zh": "固定步长梯度下降最小化 $f(x,y)=(x^2+10y^2)/2$，从 $(1,1)$ 出发。求 $k$ 步迭代的闭式和两坐标均趋于零的正步长范围。\n\n步长恰为 $0.2$ 时怎样？只看相邻损失变化可能误判什么？为何从 $(1,0)$ 出发会隐藏问题？"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O08",
+    "subject": "SGD and Optimization",
+    "track": "extended",
+    "title": {
+      "en": "Learning Rate Decay and Stagnation",
+      "zh": "学习率衰减与停滞"
+    },
+    "prompt": {
+      "en": "Consider the schedule $\\eta_k=c/(k+1)^p$, with $c>0$ and $k$ starting at $0$. For which values of $p$ in $\\{0.5,0.75,1,1.5\\}$ does $\\sum_{k=0}^{\\infty}\\eta_k$ diverge while $\\sum_{k=0}^{\\infty}\\eta_k^2$ converges? Justify your answer for each value.\n\nSomeone claims that the faster the learning rate approaches zero, the better. Consider gradient descent on $f(w)=w^2/2$ with $w_0=1$ and $\\eta_k=2^{-k-2}$. Prove that the loss decreases at every step, yet $w_k$ never falls below $1/2$.",
+      "zh": "设 $\\eta_k=c/(k+1)^p$，$c>0$，$k$ 从 $0$ 开始。哪些 $p$（候选 $\\{0.5,0.75,1,1.5\\}$）满足 $\\sum_{k=0}^{\\infty}\\eta_k$ 发散而 $\\sum_{k=0}^{\\infty}\\eta_k^2$ 收敛？逐一说明。\n\n学习率越快趋零越好吗？对 $f(w)=w^2/2$ 取 $w_0=1$、$\\eta_k=2^{-k-2}$ 做梯度下降，证明损失每步都下降，但 $w_k$ 始终不低于 $1/2$。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O10",
+    "subject": "SGD and Optimization",
+    "track": "extended",
+    "title": {
+      "en": "Projected Gradient Descent and Boundary Solutions",
+      "zh": "投影梯度与边界解"
+    },
+    "prompt": {
+      "en": "Minimize $f(x)=(x-4)^2/2$ over $[-2,1]$, starting at $x_0=-1$. Write the formula for projection onto this interval. Compute the first projected gradient descent step for step sizes $0.2$ and $0.5$ separately. Which positive step sizes reach the constrained minimizer in one step?\n\nMy stopping criterion is $\\lvert f'(x)\\rvert<0.01$. Why will it never trigger? Replace it with a stopping criterion that uses the projection and check it at the constrained minimizer.",
+      "zh": "在 $f(x)=(x-4)^2/2$ 的最小化问题中，约束区间为 $[-2,1]$，初值 $x_0=-1$。写出投影公式，分别求步长为 $0.2$ 和 $0.5$ 时的首步投影梯度下降结果。哪些正步长一步到达约束最优点？\n\n停止条件 $\\lvert f'(x)\\rvert<0.01$ 为何永远不触发？改用含投影的条件并在约束最优点核验。"
+    },
+    "reference": null
+  },
+  {
+    "id": "L-O11",
+    "subject": "SGD and Optimization",
+    "track": "extended",
+    "title": {
+      "en": "Momentum and Optimizer State",
+      "zh": "动量与优化器状态"
+    },
+    "prompt": {
+      "en": "A one-dimensional momentum method uses\n\n$$v_t=0.9v_{t-1}+g_t,\\qquad w_t=w_{t-1}-0.1v_t.$$\n\nStart with $w_0=1$ and $v_0=0$. The gradients for the next three steps are $2$, $-1$, and $0$, in that order. Compute $v_t$ and $w_t$ at each step. Why does the parameter still change at the third step even though the gradient is zero?\n\nSuppose I save only the weight after the second step and reset the velocity to zero when I restart. What is the result of the third step? How should I handle optimizer state when resuming training and when comparing two fresh runs with different learning rates?",
+      "zh": "一维动量法如下。\n\n$$v_t=0.9v_{t-1}+g_t,\\qquad w_t=w_{t-1}-0.1v_t.$$\n\n初值 $w_0=1$、$v_0=0$，接下来三个梯度依次为 $2$、$-1$、$0$。逐步求 $v_t$ 和 $w_t$。为何第三步梯度为零参数仍改变？\n\n若第二步后只存权重，重启时速度归零，第三步结果怎样？续训和比较不同学习率的两次全新训练时各应如何处理优化器状态？"
+    },
+    "reference": null
+  },
+  {
+    "id": "T-10",
+    "subject": "Statistical Estimation and Classification",
+    "track": "extended",
+    "title": {
+      "en": "Exact randomization test",
+      "zh": "小样本随机分组的精确检验"
+    },
+    "prompt": {
+      "en": "Six servers were uniformly split into two equal groups. Old latencies are $7,8,10$ ms and new ones $3,4,6$ ms. Use old minus new mean. Under no effect on any server, explain how to enumerate assignments, compute the observed difference and the upper-tail exact $p$-value including ties. What changes for a prespecified two-sided test using absolute differences? Is randomization inference justified if only new hardware ran the new software?",
+      "zh": "六台服务器随机均分给旧版和新版程序，所有三三分配等可能。观测到旧版延迟为 $7,8,10$，新版为 $3,4,6$，单位毫秒。以旧版均值减新版均值作统计量。若版本对每台服务器都没有影响，写出所有重分配的计数方法，算出观测差和包含相等值的单侧精确 $p$ 值。若事先关心任意方向差异，改用绝对值后结果怎样变化？若新程序全在新硬件上运行，检验依据还成立吗？"
+    },
+    "reference": {
+      "source": "UC Berkeley · Data 8 · Computational and Inferential Thinking",
+      "url": "https://inferentialthinking.com/chapters/12/1/ab-testing/",
+      "locator": "§12.1 A/B Testing",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "T-11",
+    "subject": "Statistical Estimation and Classification",
+    "track": "extended",
+    "title": {
+      "en": "Zero failures and bootstrap intervals",
+      "zh": "零次故障与自助法区间"
+    },
+    "prompt": {
+      "en": "In $20$ iid tests all outcomes are successes. Code failure as $1$ and success as $0$. Give the distribution of the mean of $20$ draws with replacement from these $20$ records and the $95\\%$ percentile bootstrap interval. Why won't more resamples help? For failure rate $p$, invert the probability of zero failures for a one-sided $95\\%$ exact upper bound. Discuss the assumptions at risk when retesting one device.",
+      "zh": "在 $20$ 次相互独立、同分布的设备测试中均未观察到故障。把故障编码为 $1$，正常编码为 $0$。写出从这 $20$ 条记录有放回抽取 $20$ 条时样本均值的分布，求百分位自助法的 $95\\%$ 区间。解释为什么继续增加重采样次数不会改善结果。设真实故障率为 $p$，利用零次故障事件的概率推导该观测下的单侧 $95\\%$ 精确上界，并分析重复测试同一台设备时的假设风险。"
+    },
+    "reference": {
+      "source": "UC Berkeley · Data 8 · Computational and Inferential Thinking",
+      "url": "https://inferentialthinking.com/chapters/13/3/confidence-intervals/",
+      "locator": "§13.3.1.1 Constructing a Bootstrap Confidence Interval",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "T-12",
+    "subject": "Linear Algebra and Calculus",
+    "track": "extended",
+    "title": {
+      "en": "Stationary fleet distribution",
+      "zh": "两站共享车辆的稳态与周期"
+    },
+    "prompt": {
+      "en": "Each hour $1/4$ of vehicles at A move to B and $1/2$ at B move to A in expectation, the rest stay. Starting entirely at A, use a column vector of expected proportions. Give the transition matrix, stationary vector and eigendecomposition formula for hour $k$ including the rate of decay toward stationarity. If every vehicle switches each hour, does a stationary vector exist? Do the distribution from this start and its time average over the first $k$ hours converge?",
+      "zh": "车辆每小时在两站间转移。甲站车辆有 $1/4$ 去乙，乙站车辆有 $1/2$ 去甲，其余留在原站。以列向量记录两站的期望车辆比例，初始全部在甲。写出转移矩阵，求稳态向量，利用特征分解给出第 $k$ 小时比例和偏离稳态的衰减率。若每辆车每小时必换站，稳态向量还存在吗？从给定起点出发的分布与前 $k$ 小时分布的时间平均分别是否收敛？"
+    },
+    "reference": {
+      "source": "MIT OCW · 18.06SC Linear Algebra",
+      "url": "https://live.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/c501620f128ab205bc267770934d707a_MIT18_06SCF11_ZoomNotes.pdf#page=79",
+      "locator": "ZoomNotes §11.5 Markov Matrices and Markov Chains",
+      "type": "notes"
+    }
+  },
+  {
+    "id": "P-01",
+    "subject": "Numerical Computing and Model Training",
+    "track": "labs",
+    "title": {
+      "en": "NumPy MLP from scratch",
+      "zh": "用 NumPy 实现可训练的 MLP"
+    },
+    "prompt": {
+      "en": "Split sklearn digits 8:2 stratified with seed 7 and divide pixels by 16. Using only NumPy for the model implement a $64\\to32\\to10$ ReLU network, stable cross-entropy and manual backprop. Train 20 epochs with batch size 32 and learning rate 0.05. Supply code, epoch losses and the holdout confusion matrix. Identify where the mean loss scaling enters.\n\nUse He-normal weights, zero biases and plain SGD. Use seed 7 for randomness. Share data and order across controls and initialization for matching architectures. Specify initialization and software versions. Keep final partial batches. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "为检验自动微分库之外的实现，取 sklearn digits 数据，按类别分层以种子 7 划分 8:2，像素除以 16。只用 NumPy 实现 $64\\to32\\to10$ 的 ReLU 网络、稳定交叉熵与手写反传，按批量 32、学习率 0.05 训练 20 轮。提交代码、逐轮损失、留出集混淆矩阵，并说明平均损失的缩放发生在哪一步。\n\n用 He 正态权重、零偏置、无动量 SGD。 随机种子统一为 7。 对照组共享数据与顺序，同结构共享初值。说明初始化和软件版本，保留尾批。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "CMU 11-785 · 2020 春",
+      "url": "https://deeplearning.cs.cmu.edu/S20/document/homework/Homework_1.pdf",
+      "locator": "HW1 Part 1 · §3.5 Task 5, Simple MLP",
+      "type": "assignment"
+    }
+  },
+  {
+    "id": "P-02",
+    "subject": "Numerical Computing and Model Training",
+    "track": "labs",
+    "title": {
+      "en": "Reproducible MNIST training",
+      "zh": "MNIST 训练与可复现实验"
+    },
+    "prompt": {
+      "en": "Take disjoint stratified sets of 6000 training and 1000 validation images from the MNIST training split. Keep the official test set separate. Train a PyTorch $784\\to128\\to10$ classifier with SGD at 0.01 and 0.1 for 5 epochs each, sharing initialization and example order. Select the checkpoint by validation accuracy, reload and test only the winner once. Supply the command, epoch logs and an assertion that validation predictions match across reload.\n\nDivide pixels by 255, use hidden ReLU, batches of 64 and cross-entropy. Break ties by earliest epoch then lower rate. Use seed 7 for randomness. Share data and order across controls and initialization for matching architectures. Specify initialization and software versions. Keep final partial batches. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "在 MNIST 官方训练集分层抽取 6000 张训练、1000 张验证，保留官方测试集。用 PyTorch 实现 $784\\to128\\to10$ 分类器，比较学习率 0.01 与 0.1 的 SGD，各训练 5 轮，共享初始化和样本顺序。按验证准确率选检查点，重新加载后只对入选模型测试一次。提交运行命令、逐轮记录和重载前后预测一致性断言。\n\n像素除以 255，隐藏层 ReLU，批量 64，交叉熵。并列优先较早轮次再选较低学习率。 随机种子统一为 7。 对照组共享数据与顺序，同结构共享初值。说明初始化和软件版本，保留尾批。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "PyTorch Examples",
+      "url": "https://github.com/pytorch/examples/blob/main/mnist/main.py",
+      "locator": "mnist/main.py · Net、train、test、main",
+      "type": "example"
+    }
+  },
+  {
+    "id": "P-03",
+    "subject": "Numerical Computing and Model Training",
+    "track": "labs",
+    "title": {
+      "en": "Locating a gradient bug",
+      "zh": "梯度检查能定位哪个错误"
+    },
+    "prompt": {
+      "en": "Cross-entropy is averaged forward but gradients are summed backward. With seed 7 generate $5\\times4$ standard normal inputs and labels [0,1,2,0,1]. Implement a double-precision $4\\to6\\to3$ tanh network. Check all layer weights and biases with centered differences at every decade from $10^{-2}$ to $10^{-8}$. Tabulate relative errors before and after repair, explain why one example hides the bug and check by overfitting this batch.\n\nUse normal weights with standard deviation 0.2 and zero biases. After repair run 500 SGD steps at 0.1. Use seed 7 for randomness. Share data and order across controls and initialization for matching architectures. Specify initialization and software versions. Keep final partial batches. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "一个实现把批量交叉熵取均值，反向却对样本梯度求和。种子 7 生成 $5\\times4$ 的标准正态输入和标签 [0,1,2,0,1]，用双精度实现 $4\\to6\\to3$ 的 tanh 网络。用中心差分检查每层权重和偏置，步长从 $10^{-2}$ 扫到 $10^{-8}$。提交修复前后的相对误差表，解释单样本测试为什么会漏检，并用小批量过拟合做第二项检查。\n\n权重标准差 0.2，正态初始化，偏置为零。修复后用学习率 0.1 的 SGD 做 500 步。 随机种子统一为 7。 对照组共享数据与顺序，同结构共享初值。说明初始化和软件版本，保留尾批。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "Stanford CS231n 课程讲义",
+      "url": "https://cs231n.github.io/neural-networks-3/",
+      "locator": "Neural Networks Part 3 · Gradient checks / Sanity checks",
+      "type": "notes"
+    }
+  },
+  {
+    "id": "P-04",
+    "subject": "Numerical Computing and Model Training",
+    "track": "labs",
+    "title": {
+      "en": "Spatial locality in MLPs and CNNs",
+      "zh": "局部结构对 MLP 与 CNN 的影响"
+    },
+    "prompt": {
+      "en": "From CIFAR-10 take 500 training and 100 validation images per class. Compare an MLP and small CNN with parameter counts within 10% of each other. Create a second dataset by one fixed spatial permutation shared across images and RGB channels. Train each model from scratch on each dataset for 10 epochs under identical procedures. Supply code, parameter table and four validation curves. Discuss sensitivity to neighborhood structure and limitations.\n\nSample without replacement by class from the training split, divide pixels by 255 without augmentation. Use Adam at 0.001, batches of 64 and cross-entropy. Use seed 7 for randomness. Share data and order across controls and initialization for matching architectures. Specify initialization and software versions. Keep final partial batches. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "在 CIFAR-10 中每类取 500 张训练、100 张验证，比较参数量相差不超过 10% 的 MLP 和小型 CNN。给所有图片施加同一个固定空间置换，RGB 三通道同步，形成第二套数据；每个模型在两套数据上分别从头训练 10 轮，保持训练流程相同。提交参数表、四条验证曲线和代码，解释哪种模型对空间邻域更敏感及实验局限。\n\n从训练集分层不放回抽取，像素除以 255，无增强。用 Adam、学习率 0.001、批量 64、交叉熵。 随机种子统一为 7。 对照组共享数据与顺序，同结构共享初值。说明初始化和软件版本，保留尾批。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "Stanford CS231n · 2025",
+      "url": "https://cs231n.github.io/assignments2025/assignment2/",
+      "locator": "Assignment 2 · Q3、Q4",
+      "type": "assignment"
+    }
+  },
+  {
+    "id": "P-05",
+    "subject": "SGD and Optimization",
+    "track": "labs",
+    "title": {
+      "en": "Optimizer trajectories and classification",
+      "zh": "优化轨迹与分类效果"
+    },
+    "prompt": {
+      "en": "From $(2,1)$ on $f(x,y)=(x^2+25y^2)/2$ compare plain SGD, SGD with momentum 0.9 and Adam. Plot the first 100 steps. On Fashion-MNIST train a $784\\to64\\to10$ network with 5000 training and 1000 separate validation examples. Start all methods from identical weights and select each learning rate from 0.001, 0.01, 0.05 by validation. Provide code, trajectories and five-epoch training curves. Why might conclusions differ between tasks?\n\nUse 0.01 on the quadratic. Sample images from the training split stratified without replacement, divide by 255, use hidden ReLU, batch 64 and cross-entropy. Select by epoch-five validation accuracy. Use seed 7 for randomness. Share data and order across controls and initialization for matching architectures. Specify initialization and software versions. Keep final partial batches. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "从 (2,1) 出发，在 $f(x,y)=(x^2+25y^2)/2$ 上比较普通 SGD、动量 0.9 的 SGD 和 Adam，绘制前 100 步轨迹。再用 Fashion-MNIST 的 5000 个训练样本和另 1000 个验证样本训练 $784\\to64\\to10$ 网络。三种方法都从同一权重开始，各从 0.001、0.01、0.05 中按验证集选学习率。提交代码、轨迹图、五轮训练曲线，说明两类任务的结论为何可能不同。\n\n二次函数统一取步长 0.01。图像从训练集分层不放回抽取，除以 255，隐藏层 ReLU，批量 64，交叉熵，按第五轮验证准确率选择。 随机种子统一为 7。 对照组共享数据与顺序，同结构共享初值。说明初始化和软件版本，保留尾批。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "University of Amsterdam · UvA DL Notebooks",
+      "url": "https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial4/Optimization_and_Initialization.html",
+      "locator": "Tutorial 4 · Optimization and Initialization，SGD / SGDMomentum / Adam",
+      "type": "tutorial"
+    }
+  },
+  {
+    "id": "P-06",
+    "subject": "SGD and Optimization",
+    "track": "labs",
+    "title": {
+      "en": "Scaling the learning rate",
+      "zh": "批量变化时学习率如何选"
+    },
+    "prompt": {
+      "en": "With seed 5 draw 2048 eight-dimensional standard normal samples and multiply the final feature by 3. Targets are feature sums plus Gaussian noise with standard deviation 0.1. Train on the first 1536 and validate on the rest. Fit bias-free linear regression from zero with half mean squared error. Starting at batch 16 and rate 0.02, compare fixed, linear and square-root scaling for batches 16, 64, 256. Plot validation error over 20 epochs against both samples and updates. Explain potential divergence using the largest training Hessian eigenvalue.\n\nUse independent zero-mean noise and plain SGD with shared epoch orders. Flag nonfinite values. Use seed 5 for randomness. Share data and order across controls and initialization for matching architectures. Specify initialization and software versions. Keep final partial batches. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "种子 5 生成 2048 个八维标准正态样本，最后一维乘 3，标签为各维之和加标准差 0.1 的高斯噪声。前 1536 个训练，其余验证。以半均方误差拟合无偏置线性回归，从零权重出发，以批量 16、学习率 0.02 为基准，在批量 16、64、256 下比较固定、线性与平方根缩放。提交 20 轮验证误差随样本数和更新数的两张图，用训练集 Hessian 最大特征值解释可能的发散。\n\n噪声独立且均值为零。用无动量 SGD，各组共享每轮顺序，记录非有限值。 随机种子统一为 5。 对照组共享数据与顺序，同结构共享初值。说明初始化和软件版本，保留尾批。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "Dive into Deep Learning",
+      "url": "https://d2l.ai/chapter_optimization/sgd.html",
+      "locator": "§9.2 Stochastic and Minibatch Gradient Descent · Exercise 5 [code]",
+      "type": "textbook"
+    }
+  },
+  {
+    "id": "P-07",
+    "subject": "SGD and Optimization",
+    "track": "labs",
+    "title": {
+      "en": "Accumulating unequal microbatches",
+      "zh": "不等长微批量的梯度累积"
+    },
+    "prompt": {
+      "en": "Reproduce one full SGD step on 130 examples under a device limit of 32. With seed 7 draw $130\\times20$ standard normal inputs and label by positivity of the first two features' sum. Use a $20\\to32\\to2$ ReLU network and mean cross-entropy. Compare full batch, equal weighting of five microbatches and sample weighting. Restore identical initialization for each single update. Supply code and per-layer maximum absolute errors in gradients and updated weights against full batch. Repeat with training-mode BatchNorm and explain differences.\n\nUse a CPU full-batch reference. Slice consecutively in order with 32 in each of the first four batches. Use double precision, plain SGD at 0.05 and BatchNorm before hidden activation. Use seed 7 for randomness. Share data and order across controls and initialization for matching architectures. Specify initialization and software versions. Keep final partial batches. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "显存限制每批至多 32 条，现要复现 130 条样本的一步全批量 SGD。种子 7 生成 $130\\times20$ 标准正态输入，标签取前两维之和是否为正。用 $20\\to32\\to2$ 的 ReLU 网络和平均交叉熵，比较全批量、五个微批等权和按样本数加权。每次恢复同一初始化，仅更新一次。提交代码、逐层梯度与更新后权重的最大绝对误差表；加入训练态 BatchNorm 后重复并解释差异。\n\n全批量在 CPU 上作参考。按原顺序连续切分，前四批各 32 条。用双精度、无动量 SGD、学习率 0.05，BatchNorm 放在隐藏层激活之前。 随机种子统一为 7。 对照组共享数据与顺序，同结构共享初值。说明初始化和软件版本，保留尾批。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "PyTorch 文档",
+      "url": "https://docs.pytorch.org/docs/2.16/notes/amp_examples.html#gradient-accumulation",
+      "locator": "Automatic Mixed Precision examples · Gradient accumulation",
+      "type": "documentation"
+    }
+  },
+  {
+    "id": "P-08",
+    "subject": "State-Space and Sequence Models",
+    "track": "labs",
+    "title": {
+      "en": "Padding and packing sequences",
+      "zh": "变长序列的填充与打包"
+    },
+    "prompt": {
+      "en": "Generate 1024 four-channel Gaussian sequences of lengths 5–40. Label by positivity of the first channel's temporal mean. Compare a single unidirectional LSTM using the last right-padded column, true length indexing and packed sequences. First use identical initial weights to compare logits with individual runs, then train each for 5 epochs on identical splits. Supply the collate function, maximum deviations, validation accuracy and timing method. Check if extra padding changes predictions.\n\nDraw uniform integer lengths and iid standard normal entries. Train on the first 800 and validate on the rest. Use hidden width 32, a two-class linear head, cross-entropy, Adam at 0.001 and batch 32. Use seed 7 for randomness. Share data and order across controls and initialization for matching architectures. Specify initialization and software versions. Keep final partial batches. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "为检验序列分类是否依赖同批其他样本的长度，生成 1024 条长度 5–40 的四通道高斯序列，标签为第一通道时间均值是否为正。用同一个单向 LSTM 比较右补零后取末列、按实际长度索引、打包序列三种读出。先在同一组初始权重下与逐条运行的 logits 对齐，再用同一划分分别训练 5 轮。提交 collate 函数、最大偏差、验证准确率及计时方法，判断额外补零是否改变预测。\n\n长度为均匀整数，各元素独立标准正态。前 800 条训练，其余验证。隐藏宽度 32，接二分类线性层，交叉熵、Adam、学习率 0.001、批量 32。 随机种子统一为 7。 对照组共享数据与顺序，同结构共享初值。说明初始化和软件版本，保留尾批。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "CMU 11-785 · 2023 秋",
+      "url": "https://deeplearning.cs.cmu.edu/F23/document/homework/HW3/HW3P2_F23_Writeup_Updated.pdf",
+      "locator": "HW3 Part 2 · §4 Padding and Packing Sequences，页 20–21",
+      "type": "assignment"
+    }
+  },
+  {
+    "id": "P-09",
+    "subject": "State-Space and Sequence Models",
+    "track": "labs",
+    "title": {
+      "en": "Adding across long sequences",
+      "zh": "跨长序列记住两个数"
+    },
+    "prompt": {
+      "en": "For lengths 20, 50, 100 generate two channels. The first is iid $U(0,1)$, the second marks one uniformly chosen point per half with ones and zeros elsewhere. Predict the sum of the marked values. Per length generate 4000 training and 1000 validation examples. Compare width-32 tanh RNN and LSTM regressors using final hidden states. Supply code, parameter counts, validation MSE at equal update budgets, a constant baseline and input gradient norm curves over time.\n\nChoose marks independently. Use linear output, MSE, Adam at 0.001, batch 50 and 10 epochs. Average per-step gradient norms on validation data and use the training target mean as constant. Use seed 7 for randomness. Share data and order across controls and initialization for matching architectures. Specify initialization and software versions. Keep final partial batches. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "给定长度 20、50、100 的双通道序列，首通道独立服从 $U(0,1)$，次通道在前后半段各等概率标记一个点，其余为零。目标为两标记值之和。每种长度生成 4000 条训练、1000 条验证样本。比较隐藏宽度 32 的 tanh RNN 与 LSTM，用最终隐藏状态做回归。提交代码、参数量、相同更新预算下的验证 MSE、常数预测基线和各时刻输入梯度范数曲线。\n\n两处标记独立。用线性输出、均方误差、Adam、学习率 0.001、批量 50，训练 10 轮。对验证集取平均逐步梯度范数，常数取训练目标均值。 随机种子统一为 7。 对照组共享数据与顺序，同结构共享初值。说明初始化和软件版本，保留尾批。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "LocusLab · TCN",
+      "url": "https://github.com/locuslab/TCN",
+      "locator": "README · The Adding Problem",
+      "type": "example"
+    }
+  },
+  {
+    "id": "P-10",
+    "subject": "Statistical Estimation and Classification",
+    "track": "labs",
+    "title": {
+      "en": "Linear autoencoder and PCA",
+      "zh": "线性自编码器是否学到了 PCA 子空间"
+    },
+    "prompt": {
+      "en": "Split sklearn digits 8:2 stratified with seed 7 and center using only the training mean. Fit eight-dimensional PCA by SVD. Train a bias-free linear $64\\to8\\to64$ autoencoder on mean squared reconstruction error. Orthonormalize decoder columns to compare their space's projector against PCA. Supply script, training and holdout reconstruction errors, projector discrepancy and example reconstructions. Why is elementwise weight comparison inappropriate?\n\nFirst divide pixels by 16. Train 50 epochs with Adam at 0.001 and batch size 64. Compare projectors in Frobenius norm. Use seed 7 for randomness. Share data and order across controls and initialization for matching architectures. Specify initialization and software versions. Keep final partial batches. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "将 sklearn digits 以种子 7 分层划分 8:2，仅用训练均值中心化。用 SVD 建立八维 PCA 基线，再以均方重建误差训练无偏置、无激活的 $64\\to8\\to64$ 自编码器。用正交化后的解码器列空间构造投影矩阵，与 PCA 投影比较。提交脚本、训练与留出重建误差、投影差异和样本重建图，讨论为何不能直接逐元素比较两套权重。\n\n像素先除以 16。用 Adam、学习率 0.001、批量 64 训练 50 轮。用 Frobenius 范数比较投影。 随机种子统一为 7。 对照组共享数据与顺序，同结构共享初值。说明初始化和软件版本，保留尾批。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "University of Toronto · CSC311 冬季 2023",
+      "url": "https://www.cs.toronto.edu/~michael/teaching/csc311_w23/tutorials/tutorial_pca.pdf",
+      "locator": "Matrix Completion, Auto-Encoders & PCA · 幻灯片 23–26",
+      "type": "notes"
+    }
+  },
+  {
+    "id": "P-11",
+    "subject": "Reinforcement Learning",
+    "track": "labs",
+    "title": {
+      "en": "Planning versus sampled values",
+      "zh": "规划值与采样估计能否对齐"
+    },
+    "prompt": {
+      "en": "On a $4\\times4$ grid use the bottom left as an illustrative start. Entering top right terminates with 1, other steps pay $-0.02$, boundaries hold position. Cardinal moves succeed with probability 0.8 and veer left or right with 0.1 each. Discount 0.95. Run synchronous value iteration until maximum change is below $10^{-8}$ and fix a greedy policy. Evaluate with TD(0) from uniform random nonterminal starts each episode, step $1/n$ on visit $n$ to each state. Supply code, value heatmaps and RMSE after 100, 1000, 10000 episodes. Why fix the policy?\n\nInitialize both methods at zero, fix terminal value at zero and break ties in up-right-down-left order. Weight all nonterminal states equally in RMSE. Use seed 7 for randomness. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "在 $4\\times4$ 网格以左下为展示起点，进右上终止获 1，其余步获 −0.02，越界原地停留。四方向动作以 0.8 概率执行，左右偏转各 0.1，折扣 0.95。同步价值迭代至最大改变量小于 $10^{-8}$，固定一个贪心策略。每回合均匀随机非终止起点，用 TD(0) 和每状态第 n 次访问步长 $1/n$ 评估该策略。提交代码、价值热图及 100、1000、10000 回合后的均方根误差，并说明为何固定策略才便于比较。\n\n规划和 TD 初值为零，终止价值为零，并列按上右下左选取。误差按所有非终止状态等权计算。 随机种子统一为 7。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "UC Berkeley CS188 · 2026 春",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/sp26/projects/proj3/",
+      "locator": "Project 3 · Q1 Value Iteration、Q2 Bridge Crossing Analysis",
+      "type": "assignment"
+    }
+  },
+  {
+    "id": "P-12",
+    "subject": "Reinforcement Learning",
+    "track": "labs",
+    "title": {
+      "en": "Cliff walking during exploration and deployment",
+      "zh": "探索期间与部署后的路径风险"
+    },
+    "prompt": {
+      "en": "Implement tabular Q-learning and SARSA on default non-slippery CliffWalking-v1. Initialize at zero, break ties randomly, use learning rate 0.5, discount 1 and $\\epsilon=0.1$. Run 10 seeds per method for 500 episodes each capped at 500 steps. Distinguish termination from truncation and continue as the environment dictates after falls. Supply code and curves of mean training returns and fall counts. Freeze policies, disable exploration and compare greedy routes and returns. Explain possible ranking differences.\n\nUse seeds 0 through 9. Evaluate one further episode per seed with the same cap and tie rule. Submit reproducible code. If execution is unavailable, provide code and expectations only, without fabricated logs.",
+      "zh": "在 CliffWalking-v1 的默认非滑动环境上实现表格 Q-learning 和 SARSA。初值全零，随机打破平局，学习率 0.5、折扣 1、$\\epsilon=0.1$。每算法跑 10 个种子各 500 回合，每回合限 500 步，区分终止和时间截断，掉下悬崖后按环境继续。提交代码、平均训练回报与掉落次数曲线，再冻结策略关闭探索，比较贪心路径和回报；解释训练与部署排序可能不同的原因。\n\n使用种子 0 至 9。每个种子再评估一回合，沿用步数上限和随机破平规则。 提交可复现代码。无法运行时仅给代码和预期，勿编造日志。"
+    },
+    "reference": {
+      "source": "Farama Foundation · Gymnasium",
+      "url": "https://gymnasium.farama.org/environments/toy_text/cliff_walking/",
+      "locator": "CliffWalking-v1 · Actions / Rewards / Episode End",
+      "type": "documentation"
+    }
+  }
+]
